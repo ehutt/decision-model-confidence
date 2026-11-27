@@ -20,13 +20,13 @@ The build is seeded, so it produces the same 2,380 items the results refer to.
 To rebuild every file in `analysis/`, run:
 
 ```bash
-uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py
+uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py && uv run python src/error_patterns.py
 ```
 
 To run the second, independent implementation, run:
 
 ```bash
-uv run python analysis/independent_check.py && uv run python analysis/independent_check_followup.py
+uv run python analysis/independent_check.py && uv run python analysis/independent_check_followup.py && uv run python analysis/independent_check_patterns.py
 ```
 
 To redraw the charts, run:

@@ -23,8 +23,10 @@ quartile. Jev is wrong on 0% and 3.9%.
 4. **Luna follows answer order.** It picks the first of two responses 74% of the time, and swapping them flips its
    verdict on half the pairs.
 5. **Jev's errors overlap with the frontier models' errors. Luna's mostly don't.**
-6. **Some benchmark labels are wrong,** and that matters most on the faithfulness task.
-7. **Rescaling Luna's probabilities makes them honest but rarely confident.**
+6. **Confident errors cluster on a few question types.** For Luna, provable statements that need two or more
+   steps. For both models on the faithfulness check, arithmetic over a passage.
+7. **Some benchmark labels are wrong,** and that matters most on the faithfulness task.
+8. **Rescaling Luna's probabilities makes them honest but rarely confident.**
 
 ## What I ran
 
@@ -170,6 +172,81 @@ On ProofWriter, the two decision models' errors are unrelated (phi -0.05), as yo
 directions. On HaluBench they are strongly related (phi 0.63), as you'd expect when both are tripping over the
 same bad labels.
 
+## Which questions draw confident errors
+
+This section counts answers at 0.95 or higher and groups them by the properties each dataset records.
+
+### Logic: provable statements for Luna, negated statements for Jev
+
+| Label, at 2 to 5 steps | Luna wrong at 0.95 or higher | Jev wrong at 0.95 or higher |
+| --- | --- | --- |
+| True | 16 of 19 | 0 of 73 |
+| False | 1 of 2 | 0 of 65 |
+| Unknown | 0 of 22 | 1 of 34 |
+
+Luna's 17 confident errors are one case. The statement can be proved (16) or disproved (1), the proof needs two or
+more steps, and Luna answers Unknown. Luna is never confidently wrong when the label is Unknown: 0 of 34 across
+all depths. So a confident Unknown from Luna on a multi-step question is the answer to distrust.
+
+Jev's over-claiming has a narrower trigger than the Unknown label. It is negated statements that can't be derived.
+
+| Statements labeled Unknown | Jev accuracy | Luna accuracy |
+| --- | --- | --- |
+| 94 positive, such as "Anne is red" | 93.6% | 88.3% |
+| 86 negated, such as "Anne is not red" | 54.7% | 82.6% |
+
+On the 86 negated statements, Jev answers True 32 times. Nothing derives "Anne is red", so it accepts "Anne is not
+red". That is a closed-world reading, and the instructions rule it out: "a statement that cannot be derived is not
+thereby false". Luna answers True on 2 of the 86.
+
+These are real errors, not label disputes. Jev is wrong on 45 items labeled Unknown, and Opus 5.5 answers Unknown
+on 43 of them and Sol 6.1 on all 45. Jev makes them at low confidence. Only one reaches 0.95, and it is the
+contrapositive case in [the label audit](#some-benchmark-labels-are-wrong).
+
+### Picking the correct answer: position for Luna, knowledge questions for Jev
+
+| Subject | Luna wrong at 0.95 or higher | Jev wrong at 0.95 or higher |
+| --- | --- | --- |
+| LiveBench math | 14 of 71 (20%) | 0 of 36 |
+| MMLU-Pro knowledge questions | 28 of 145 (19%) | 6 of 133 (5%) |
+| LiveBench reasoning | 7 of 45 (16%) | 0 of 19 |
+| LiveCodeBench | 4 of 56 (7%) | 0 of 14 |
+
+Luna's confident errors are spread across subjects, with code the lowest. Position matters more than subject. When
+the correct response is shown second, 41 of Luna's 126 confident answers are wrong (33%). When it is shown first,
+12 of 191 are (6%).
+
+All 6 of Jev's are MMLU-Pro knowledge questions, 3 of them history. It has none in 69 confident answers on math,
+reasoning, and code.
+
+### Faithfulness: arithmetic over a passage
+
+On the 504 items where both frontier models agree with the label:
+
+| Source dataset | Luna wrong at 0.95 or higher | Jev wrong at 0.95 or higher |
+| --- | --- | --- |
+| DROP | 7 of 42 | 5 of 37 |
+| FinanceBench | 3 of 37 | 0 of 22 |
+| RAGTruth | 1 of 52 | 0 of 53 |
+| CovidQA | 1 of 89 | 0 of 85 |
+| PubMedQA | 0 of 56 | 0 of 50 |
+| HaluEval | 0 of 66 | 0 of 59 |
+
+DROP questions ask for counting, sorting, or arithmetic over a passage. All 5 of Jev's confident errors and 7 of
+Luna's 12 are DROP items.
+
+On all 600 items, RAGTruth and PubMedQA look just as bad: together they hold 27 of Luna's 49 confident errors and
+10 of Jev's 21. On the 504 items, Luna keeps 1 of those and Jev none. I read them as label disagreements, not
+model errors.
+
+### What the patterns share
+
+Most of these errors sit where the answer has to be derived or computed instead of read off the text: chained
+rules for Luna, and arithmetic over a passage for both models. Jev's errors on knowledge questions don't fit that
+description.
+
+The Jev counts here are 1, 6, and 5 items. Treat them as hints.
+
 ## Some benchmark labels are wrong
 
 A confident "error" can be a correct answer with a wrong label. I checked the labels four ways.
@@ -279,7 +356,7 @@ contrapositive. Opus 5.5 agrees with Jev.
 | `analysis/` | Summary JSON files, one CSV of all runs per dataset, and one CSV of confident errors per model and dataset with the other models' answers alongside. |
 | `src/` | The dataset builders, model runners, and analysis scripts. |
 | `figures/` | The two charts on this page. |
-| `analysis/independent_check.py`, `analysis/independent_check_followup.py` | A second implementation of the numbers on this page, written from the claim definitions without reading `src/`. |
+| `analysis/independent_check.py`, `analysis/independent_check_followup.py`, `analysis/independent_check_patterns.py` | A second implementation of the numbers on this page, written from the claim definitions without reading `src/`. |
 
 To rebuild the analysis or rerun the models, see [REPRODUCE.md](REPRODUCE.md).
 
