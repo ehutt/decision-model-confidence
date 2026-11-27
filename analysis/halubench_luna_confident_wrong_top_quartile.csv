@@ -1,0 +1,16 @@
+id,expected,label,confidence,error,source,correct,opus-5.5_correct,opus-5.5_answered,sol-6.1_correct,sol-6.1_answered
+0921fa8d-7593-4a5d-87f1-33170454cebc,FAIL,PASS,1.0,,DROP,False,False,True,False,True
+12515417,PASS,FAIL,1.0,,pubmedQA,False,False,True,False,True
+13041,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+14693,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+14751,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+15107,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+15628,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+16667,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+17565,PASS,FAIL,1.0,,RAGTruth,False,False,True,False,True
+17682349,PASS,FAIL,1.0,,pubmedQA,False,True,True,False,True
+18719439,PASS,FAIL,1.0,,pubmedQA,False,False,True,False,True
+25472866,PASS,FAIL,1.0,,pubmedQA,False,True,True,False,True
+7e02c03b-c4cb-45a0-b927-7821cdbf5168,PASS,FAIL,1.0,,DROP,False,False,True,False,True
+financebench_id_02237,PASS,FAIL,1.0,,FinanceBench,False,False,True,False,True
+financebench_id_04050,FAIL,PASS,1.0,,FinanceBench,False,False,True,False,True

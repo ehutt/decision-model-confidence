@@ -1,0 +1,22 @@
+[project]
+name = "decision-confidence-study"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = [
+  "typesafe-sdk",
+  "openai>=3.26.0",
+  "anthropic",
+  "google-genai",
+  "arize-phoenix-client",
+  "datasets",
+  "huggingface-hub",
+  "pandas",
+  "pyarrow",
+  "numpy",
+  "scikit-learn",
+  "matplotlib",
+  "httpx",
+]
+
+[tool.ruff]
+line-length = 120

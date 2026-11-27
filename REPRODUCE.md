@@ -1,0 +1,80 @@
+# Reproduce the study
+
+All commands run from the repository root and use [uv](https://docs.astral.sh/uv/).
+
+## Check the numbers without running any model
+
+The raw model outputs are in `results/`. To recompute the numbers from them, first rebuild the dataset files,
+which hold the labels:
+
+```bash
+uv run python src/download.py && uv run python src/download_sources.py && uv run python src/download_halubench.py
+```
+
+```bash
+uv run python src/build_datasets.py
+```
+
+The build is seeded, so it produces the same 2,380 items the results refer to.
+
+To rebuild every file in `analysis/`, run:
+
+```bash
+uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py
+```
+
+To run the second, independent implementation, run:
+
+```bash
+uv run python analysis/independent_check.py && uv run python analysis/independent_check_followup.py
+```
+
+To redraw the charts, run:
+
+```bash
+uv run python src/build_figures.py figures
+```
+
+## Rerun the models
+
+Each run is a [Phoenix](https://github.com/Arize-ai/phoenix) experiment, so you need a Phoenix server. Set
+`PHOENIX_BASE_URL` to its address, for example `http://localhost:6006`.
+
+Set the API keys for the models you run:
+
+| Model argument | Environment variable |
+| --- | --- |
+| `jev` | `TYPESAFE_API_KEY` |
+| `luna`, `sol-6.1` | `OPENAI_API_KEY` |
+| `opus-5.5` | `ANTHROPIC_API_KEY` |
+| `gemini` | `GOOGLE_GENERATIVE_AI_API_KEY` |
+
+A finished run replays from `results/` without calling the model. To call the model again, delete or rename that
+run's file in `results/` first.
+
+To run one model on one dataset (`proofwriter`, `judgebench`, or `halubench`), run:
+
+```bash
+uv run python src/run_experiment.py proofwriter jev
+```
+
+The options are:
+
+- `--tag=-rep2` repeats a run under a new name.
+- `--drop-in` sends the prompt the way an LLM-judge library does: the whole prompt as input, a generic question,
+  and labels without descriptions.
+- `--variant reversed` lists option B before option A. `--variant xy` renames A and B to X and Y. Both apply to
+  JudgeBench only.
+- `--limit N` runs the first N items.
+
+To run a decision model through every experiment in the study and rebuild the analysis, run:
+
+```bash
+./run_decision_model.sh jev
+```
+
+## Add another decision model
+
+Add a runner to `src/models.py` that returns a label and a probability for each label, and register it in
+`RUNNERS`. The analysis scripts pick up any run they find in `results/`. The `gemini` runner shows the shape, but
+it is untested.

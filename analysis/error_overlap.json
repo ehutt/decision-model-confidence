@@ -1,0 +1,92 @@
+{
+  "proofwriter": {
+    "opus-5.5_vs_sol-6.1": {
+      "n": 540,
+      "phi": null,
+      "num_first_wrong": 4,
+      "share_second_wrong_when_first_wrong": 0.0,
+      "share_second_wrong_when_first_right": 0.0
+    },
+    "jev_vs_any_frontier": {
+      "n": 540,
+      "phi": 0.12,
+      "num_first_wrong": 51,
+      "share_second_wrong_when_first_wrong": 0.0392,
+      "share_second_wrong_when_first_right": 0.0041
+    },
+    "jev_vs_luna": {
+      "n": 540,
+      "phi": -0.046,
+      "num_first_wrong": 51,
+      "share_second_wrong_when_first_wrong": 0.2745,
+      "share_second_wrong_when_first_right": 0.3497
+    },
+    "luna_vs_any_frontier": {
+      "n": 540,
+      "phi": -0.062,
+      "num_first_wrong": 185,
+      "share_second_wrong_when_first_wrong": 0.0,
+      "share_second_wrong_when_first_right": 0.0113
+    }
+  },
+  "judgebench": {
+    "opus-5.5_vs_sol-6.1": {
+      "n": 1238,
+      "phi": 0.487,
+      "num_first_wrong": 48,
+      "share_second_wrong_when_first_wrong": 0.5833,
+      "share_second_wrong_when_first_right": 0.0294
+    },
+    "jev_vs_any_frontier": {
+      "n": 1238,
+      "phi": 0.223,
+      "num_first_wrong": 274,
+      "share_second_wrong_when_first_wrong": 0.1715,
+      "share_second_wrong_when_first_right": 0.0373
+    },
+    "jev_vs_luna": {
+      "n": 1240,
+      "phi": 0.206,
+      "num_first_wrong": 274,
+      "share_second_wrong_when_first_wrong": 0.5511,
+      "share_second_wrong_when_first_right": 0.3116
+    },
+    "luna_vs_any_frontier": {
+      "n": 1238,
+      "phi": 0.078,
+      "num_first_wrong": 452,
+      "share_second_wrong_when_first_wrong": 0.0929,
+      "share_second_wrong_when_first_right": 0.0522
+    }
+  },
+  "halubench": {
+    "opus-5.5_vs_sol-6.1": {
+      "n": 596,
+      "phi": 0.655,
+      "num_first_wrong": 59,
+      "share_second_wrong_when_first_wrong": 0.8136,
+      "share_second_wrong_when_first_right": 0.0615
+    },
+    "jev_vs_any_frontier": {
+      "n": 596,
+      "phi": 0.508,
+      "num_first_wrong": 129,
+      "share_second_wrong_when_first_wrong": 0.5039,
+      "share_second_wrong_when_first_right": 0.0578
+    },
+    "jev_vs_luna": {
+      "n": 600,
+      "phi": 0.63,
+      "num_first_wrong": 130,
+      "share_second_wrong_when_first_wrong": 0.7308,
+      "share_second_wrong_when_first_right": 0.0894
+    },
+    "luna_vs_any_frontier": {
+      "n": 596,
+      "phi": 0.432,
+      "num_first_wrong": 136,
+      "share_second_wrong_when_first_wrong": 0.4412,
+      "share_second_wrong_when_first_right": 0.0696
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.venv/
+.ruff_cache/
+.env*
+__pycache__/
+data/
+logs/

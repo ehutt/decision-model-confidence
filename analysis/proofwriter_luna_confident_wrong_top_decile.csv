@@ -1,0 +1,15 @@
+id,model,expected,label,confidence,provider_confidence,error,depth,theory_type,num_facts,num_rules,correct,cluster,jev_label,jev_confidence,jev_correct,opus-5.5_label,opus-5.5_confidence,opus-5.5_correct,sol-6.1_label,sol-6.1_confidence,sol-6.1_correct
+RelNoneg-OWA-D5-1023-q0,luna,True,Unknown,0.99,0.99,,4,RelNoneg,16,6,False,RelNoneg-OWA-D5-1023-q0,True,0.93,True,True,0.99,True,True,1.0,True
+AttNeg-OWA-D5-1087-q0,luna,True,Unknown,0.98,0.97,,2,AttNeg,7,8,False,AttNeg-OWA-D5-1087-q0,True,1.0,True,True,0.99,True,True,1.0,True
+AttNeg-OWA-D5-576-q0,luna,False,Unknown,0.98,0.97,,2,AttNeg,7,8,False,AttNeg-OWA-D5-576-q0,False,1.0,True,False,0.99,True,False,1.0,True
+AttNoneg-OWA-D5-1298-q0,luna,True,Unknown,0.98,0.97,,5,AttNoneg,14,9,False,AttNoneg-OWA-D5-1298-q0,True,0.78,True,True,0.99,True,True,1.0,True
+AttNoneg-OWA-D5-788-q0,luna,True,Unknown,0.98,0.97,,3,AttNoneg,11,9,False,AttNoneg-OWA-D5-788-q0,True,0.52,True,True,0.99,True,True,1.0,True
+AttNoneg-OWA-D5-997-q1,luna,True,Unknown,0.98,0.97,,4,AttNoneg,11,6,False,AttNoneg-OWA-D5-997-q1,True,1.0,True,True,0.99,True,True,1.0,True
+AttNeg-OWA-D5-1213-q1,luna,True,Unknown,0.97,0.96,,5,AttNeg,7,7,False,AttNeg-OWA-D5-1213-q1,True,0.98,True,True,0.99,True,True,1.0,True
+AttNeg-OWA-D5-675-q0,luna,True,Unknown,0.97,0.96,,2,AttNeg,7,8,False,AttNeg-OWA-D5-675-q0,True,0.99,True,True,0.99,True,True,1.0,True
+AttNoneg-OWA-D5-1297-q0,luna,True,Unknown,0.97,0.96,,4,AttNoneg,10,7,False,AttNoneg-OWA-D5-1297-q0,True,0.99,True,True,0.99,True,True,1.0,True
+AttNoneg-OWA-D5-392-q0,luna,True,Unknown,0.97,0.96,,2,AttNoneg,12,7,False,AttNoneg-OWA-D5-392-q0,True,0.91,True,True,0.99,True,True,1.0,True
+AttNoneg-OWA-D5-709-q0,luna,True,Unknown,0.97,0.96,,4,AttNoneg,12,9,False,AttNoneg-OWA-D5-709-q0,True,0.91,True,True,0.99,True,True,1.0,True
+AttNoneg-OWA-D5-872-q0,luna,True,Unknown,0.97,0.96,,2,AttNoneg,10,8,False,AttNoneg-OWA-D5-872-q0,True,1.0,True,True,0.99,True,True,1.0,True
+RelNeg-OWA-D5-351-q0,luna,True,Unknown,0.97,0.96,,2,RelNeg,12,5,False,RelNeg-OWA-D5-351-q0,True,1.0,True,True,0.99,True,True,1.0,True
+RelNoneg-OWA-D5-93-q0,luna,True,Unknown,0.97,0.96,,5,RelNoneg,16,9,False,RelNoneg-OWA-D5-93-q0,True,0.95,True,True,0.98,True,True,1.0,True
