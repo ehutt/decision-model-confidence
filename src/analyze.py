@@ -19,7 +19,7 @@ DATASETS = ["proofwriter", "judgebench"]
 RELATIVE_QUANTILES = {"top_quartile": 0.75, "top_decile": 0.90}
 ABSOLUTE_CUTOFFS = [0.95, 0.99]
 NUM_BOOTSTRAP = 2000
-RNG = np.random.default_rng(20261126)
+BOOTSTRAP_SEED = 20261126
 OUT = pathlib.Path("analysis")
 
 
@@ -73,7 +73,9 @@ def wilson_interval(num_successes: int, num_trials: int) -> list[float]:
 
 def cluster_bootstrap_mean(frame: pd.DataFrame, column: str) -> list[float]:
     per_cluster = frame.groupby("cluster")[column].agg(["sum", "count"]).to_numpy()
-    indices = RNG.integers(0, len(per_cluster), size=(NUM_BOOTSTRAP, len(per_cluster)))
+    # A fresh generator for each call keeps one model's interval the same when another model is added.
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    indices = rng.integers(0, len(per_cluster), size=(NUM_BOOTSTRAP, len(per_cluster)))
     sums = per_cluster[indices]
     means = sums[:, :, 0].sum(axis=1) / sums[:, :, 1].sum(axis=1)
     return [round(float(np.quantile(means, 0.025)), 4), round(float(np.quantile(means, 0.975)), 4)]

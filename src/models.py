@@ -1,8 +1,8 @@
 """Model runners. Each answers one choice question and returns a common result dict.
 
-Decision models (Jev, Luna) return per-label probabilities in a single call.
-Frontier LLMs (Opus 5.5, Sol 6.1) reason first, then return a label and a
-self-reported confidence through structured output.
+Decision models (Jev, Luna, Gemini) return per-label probabilities in a single call.
+LLMs (Opus 5.5, Sol 6.1, and gpt-6-luna as a text model) return a label through
+structured output, with a self-reported confidence unless the item asks for the label only.
 """
 
 import asyncio
@@ -40,7 +40,10 @@ def _client(name: str) -> Any:
         elif name == "google":
             from google import genai
 
-            _clients[name] = genai.Client(api_key=os.environ["GOOGLE_GENERATIVE_AI_API_KEY"])
+            # The Decisions API exists only on v1beta. The SDK's default API version returns 404 for it.
+            _clients[name] = genai.Client(
+                api_key=os.environ["GOOGLE_GENERATIVE_AI_API_KEY"], http_options={"api_version": "v1beta"}
+            )
     return _clients[name]
 
 
@@ -69,9 +72,7 @@ async def _with_retries(call: Callable[[], Awaitable[Any]]) -> Any:
     raise RuntimeError("unreachable")
 
 
-def _decision_result(
-    *, label: str, probabilities: dict[str, float], provider_confidence: Any
-) -> Result:
+def _decision_result(*, label: str, probabilities: dict[str, float], provider_confidence: Any) -> Result:
     return {
         "label": label,
         "probabilities": probabilities,
@@ -87,9 +88,7 @@ async def run_jev(item: dict[str, Any]) -> Result:
     response = await _with_retries(
         lambda: _client("typesafe").system_one(
             state=item["state"],
-            questions={
-                "label": Choice(instructions=item["instructions"], criteria=item["choices"])
-            },
+            questions={"label": Choice(instructions=item["instructions"], criteria=item["choices"])},
             model="jev-latest",
         )
     )
@@ -137,10 +136,10 @@ async def run_luna(item: dict[str, Any]) -> Result:
 
 
 async def run_gemini(item: dict[str, Any]) -> Result:
-    """Asks Gemini's decision model. Untested: the endpoint returned 404 for the key available on 2026-11-26."""
+    """Asks Gemini's decision model one choice question through the Decisions API."""
     response = await _with_retries(
         lambda: _client("google").aio.decisions.create(
-            model=f"models/{GEMINI_DECISION_MODEL}",
+            model=GEMINI_DECISION_MODEL,
             input=item["state"],
             questions={
                 "label": {
@@ -154,7 +153,11 @@ async def run_gemini(item: dict[str, Any]) -> Result:
     )
     answer = (response.answers or {}).get("label")
     if answer is None or getattr(answer, "type", None) != "choice":
-        return {"label": None, "error": f"no choice answer: {response.prompt_feedback}", "model_id": GEMINI_DECISION_MODEL}
+        return {
+            "label": None,
+            "error": f"no choice answer: {response.prompt_feedback}",
+            "model_id": GEMINI_DECISION_MODEL,
+        }
     result = _decision_result(
         label=answer.choice,
         probabilities=dict(answer.probabilities),
@@ -207,17 +210,24 @@ def map_xy_result_to_ab(result: Result) -> Result:
 
 
 def _llm_prompt(item: dict[str, Any]) -> str:
-    choices = "\n".join(
-        f"- {value}: {description}" for value, description in item["choices"].items()
-    )
+    choices = "\n".join(f"- {value}: {description}" for value, description in item["choices"].items())
+    question = f"{item['instructions']}\n\n{item['state']}\n\nLabels:\n{choices}\n\n"
+    if item.get("label_only"):
+        return question + "Work through the problem carefully, then answer with the label."
     return (
-        f"{item['instructions']}\n\n{item['state']}\n\nLabels:\n{choices}\n\n"
-        "Work through the problem carefully, then answer with the label and your "
+        question + "Work through the problem carefully, then answer with the label and your "
         "confidence: the probability, from 0 to 1, that your label is correct."
     )
 
 
 def _llm_schema(item: dict[str, Any]) -> dict[str, Any]:
+    if item.get("label_only"):
+        return {
+            "type": "object",
+            "properties": {"label": {"type": "string", "enum": list(item["choices"])}},
+            "required": ["label"],
+            "additionalProperties": False,
+        }
     return {
         "type": "object",
         "properties": {
@@ -234,7 +244,8 @@ def _llm_result(*, text: str, model_id: str, usage: dict[str, Any]) -> Result:
     return {
         "label": parsed["label"],
         "probabilities": None,
-        "confidence": parsed["confidence"],
+        # A label-only answer has no confidence. Agreement across repeats stands in for it.
+        "confidence": parsed.get("confidence"),
         "provider_confidence": None,
         "model_id": model_id,
         "usage": usage,
@@ -271,12 +282,12 @@ async def run_opus(item: dict[str, Any]) -> Result:
     )
 
 
-async def run_sol(item: dict[str, Any]) -> Result:
+async def _run_openai_llm(*, item: dict[str, Any], model_id: str, effort: str) -> Result:
     response = await _with_retries(
         lambda: _client("openai").responses.create(
-            model="gpt-6.1-sol",
+            model=model_id,
             input=_llm_prompt(item),
-            reasoning={"effort": REASONING_EFFORT},
+            reasoning={"effort": effort},
             text={
                 "format": {
                     "type": "json_schema",
@@ -299,12 +310,28 @@ async def run_sol(item: dict[str, Any]) -> Result:
     )
 
 
+async def run_sol(item: dict[str, Any]) -> Result:
+    return await _run_openai_llm(item=item, model_id="gpt-6.1-sol", effort=REASONING_EFFORT)
+
+
+async def run_luna_llm(item: dict[str, Any]) -> Result:
+    """Asks gpt-6-luna as a text model, with the same reasoning effort as the other LLMs."""
+    return await _run_openai_llm(item=item, model_id="gpt-6-luna", effort=REASONING_EFFORT)
+
+
+async def run_luna_llm_no_reasoning(item: dict[str, Any]) -> Result:
+    """Asks gpt-6-luna as a text model in one pass, the closest match to its Decisions API."""
+    return await _run_openai_llm(item=item, model_id="gpt-6-luna", effort="none")
+
+
 RUNNERS: dict[str, Runner] = {
     "jev": run_jev,
     "luna": run_luna,
     "gemini": run_gemini,
     "opus-5.5": run_opus,
     "sol-6.1": run_sol,
+    "luna-llm": run_luna_llm,
+    "luna-llm-none": run_luna_llm_no_reasoning,
 }
 REQUESTED_MODEL_IDS = {
     "jev": "jev-latest",
@@ -312,6 +339,15 @@ REQUESTED_MODEL_IDS = {
     "gemini": GEMINI_DECISION_MODEL,
     "opus-5.5": "claude-opus-5-5",
     "sol-6.1": "gpt-6.1-sol",
+    "luna-llm": "gpt-6-luna",
+    "luna-llm-none": "gpt-6-luna",
+}
+# The reasoning effort of each text-generating model. A model listed here answers through a prompt, not a decision API.
+LLM_REASONING_EFFORTS = {
+    "opus-5.5": REASONING_EFFORT,
+    "sol-6.1": REASONING_EFFORT,
+    "luna-llm": REASONING_EFFORT,
+    "luna-llm-none": "none",
 }
 
 

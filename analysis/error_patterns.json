@@ -213,6 +213,113 @@
         "False / Unknown": 1,
         "True / Unknown": 16
       }
+    },
+    "gemini": {
+      "by_label": {
+        "False": {
+          "n": 180,
+          "accuracy": 0.6778,
+          "num_confident": 51,
+          "num_confident_wrong": 0
+        },
+        "True": {
+          "n": 180,
+          "accuracy": 0.8333,
+          "num_confident": 48,
+          "num_confident_wrong": 0
+        },
+        "Unknown": {
+          "n": 180,
+          "accuracy": 0.5778,
+          "num_confident": 4,
+          "num_confident_wrong": 1
+        }
+      },
+      "by_steps": {
+        "0 or 1": {
+          "n": 180,
+          "accuracy": 0.8889,
+          "num_confident": 90,
+          "num_confident_wrong": 0
+        },
+        "2 to 5": {
+          "n": 360,
+          "accuracy": 0.6,
+          "num_confident": 13,
+          "num_confident_wrong": 1
+        }
+      },
+      "by_label_at_2_to_5_steps": {
+        "False": {
+          "n": 120,
+          "accuracy": 0.55,
+          "num_confident": 10,
+          "num_confident_wrong": 0
+        },
+        "True": {
+          "n": 120,
+          "accuracy": 0.75,
+          "num_confident": 2,
+          "num_confident_wrong": 0
+        },
+        "Unknown": {
+          "n": 120,
+          "accuracy": 0.5,
+          "num_confident": 1,
+          "num_confident_wrong": 1
+        }
+      },
+      "unknown_label_by_statement_negated": {
+        "False": {
+          "n": 94,
+          "accuracy": 0.7021,
+          "num_confident": 4,
+          "num_confident_wrong": 1
+        },
+        "True": {
+          "n": 86,
+          "accuracy": 0.4419,
+          "num_confident": 0,
+          "num_confident_wrong": 0
+        }
+      },
+      "unknown_label_answers_by_statement_negated": {
+        "False / False": 6,
+        "False / True": 22,
+        "False / Unknown": 66,
+        "True / False": 27,
+        "True / True": 21,
+        "True / Unknown": 38
+      },
+      "by_theory_type": {
+        "AttNeg": {
+          "n": 150,
+          "accuracy": 0.7067,
+          "num_confident": 33,
+          "num_confident_wrong": 0
+        },
+        "AttNoneg": {
+          "n": 161,
+          "accuracy": 0.7578,
+          "num_confident": 35,
+          "num_confident_wrong": 0
+        },
+        "RelNeg": {
+          "n": 96,
+          "accuracy": 0.7188,
+          "num_confident": 16,
+          "num_confident_wrong": 0
+        },
+        "RelNoneg": {
+          "n": 133,
+          "accuracy": 0.594,
+          "num_confident": 19,
+          "num_confident_wrong": 1
+        }
+      },
+      "confident_errors_by_label_and_answer": {
+        "Unknown / True": 1
+      }
     }
   },
   "judgebench": {
@@ -479,6 +586,135 @@
         "A": 41,
         "B": 12
       }
+    },
+    "gemini": {
+      "by_category": {
+        "livebench-math": {
+          "n": 180,
+          "accuracy": 0.85,
+          "num_confident": 21,
+          "num_confident_wrong": 0
+        },
+        "livebench-reasoning": {
+          "n": 298,
+          "accuracy": 0.698,
+          "num_confident": 4,
+          "num_confident_wrong": 0
+        },
+        "livecodebench": {
+          "n": 146,
+          "accuracy": 0.7466,
+          "num_confident": 19,
+          "num_confident_wrong": 0
+        },
+        "mmlu": {
+          "n": 616,
+          "accuracy": 0.7338,
+          "num_confident": 44,
+          "num_confident_wrong": 0
+        }
+      },
+      "by_correct_response_position": {
+        "first": {
+          "n": 620,
+          "accuracy": 0.8419,
+          "num_confident": 39,
+          "num_confident_wrong": 0
+        },
+        "second": {
+          "n": 620,
+          "accuracy": 0.6452,
+          "num_confident": 49,
+          "num_confident_wrong": 0
+        }
+      },
+      "by_mmlu_subject": {
+        "mmlu-pro-biology": {
+          "n": 44,
+          "accuracy": 0.8182,
+          "num_confident": 8,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-business": {
+          "n": 44,
+          "accuracy": 0.6591,
+          "num_confident": 4,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-chemistry": {
+          "n": 44,
+          "accuracy": 0.6591,
+          "num_confident": 6,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-computer science": {
+          "n": 44,
+          "accuracy": 0.8409,
+          "num_confident": 2,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-economics": {
+          "n": 44,
+          "accuracy": 0.7045,
+          "num_confident": 3,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-engineering": {
+          "n": 44,
+          "accuracy": 0.7727,
+          "num_confident": 4,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-health": {
+          "n": 44,
+          "accuracy": 0.7045,
+          "num_confident": 0,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-history": {
+          "n": 44,
+          "accuracy": 0.8409,
+          "num_confident": 0,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-law": {
+          "n": 44,
+          "accuracy": 0.8636,
+          "num_confident": 0,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-math": {
+          "n": 44,
+          "accuracy": 0.75,
+          "num_confident": 6,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-other": {
+          "n": 44,
+          "accuracy": 0.6364,
+          "num_confident": 2,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-philosophy": {
+          "n": 44,
+          "accuracy": 0.7045,
+          "num_confident": 3,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-physics": {
+          "n": 44,
+          "accuracy": 0.7273,
+          "num_confident": 6,
+          "num_confident_wrong": 0
+        },
+        "mmlu-pro-psychology": {
+          "n": 44,
+          "accuracy": 0.5909,
+          "num_confident": 0,
+          "num_confident_wrong": 0
+        }
+      },
+      "confident_errors_by_answer": {}
     }
   },
   "halubench": {
@@ -736,6 +972,128 @@
           "FinanceBench / PASS": 2,
           "RAGTruth / PASS": 1,
           "covidQA / FAIL": 1
+        }
+      }
+    },
+    "gemini": {
+      "all_items": {
+        "by_source": {
+          "DROP": {
+            "n": 100,
+            "accuracy": 0.76,
+            "num_confident": 37,
+            "num_confident_wrong": 4
+          },
+          "FinanceBench": {
+            "n": 100,
+            "accuracy": 0.74,
+            "num_confident": 25,
+            "num_confident_wrong": 2
+          },
+          "RAGTruth": {
+            "n": 100,
+            "accuracy": 0.82,
+            "num_confident": 18,
+            "num_confident_wrong": 0
+          },
+          "covidQA": {
+            "n": 100,
+            "accuracy": 0.95,
+            "num_confident": 83,
+            "num_confident_wrong": 1
+          },
+          "halueval": {
+            "n": 100,
+            "accuracy": 0.82,
+            "num_confident": 54,
+            "num_confident_wrong": 0
+          },
+          "pubmedQA": {
+            "n": 100,
+            "accuracy": 0.95,
+            "num_confident": 36,
+            "num_confident_wrong": 0
+          }
+        },
+        "by_label": {
+          "FAIL": {
+            "n": 300,
+            "accuracy": 0.7467,
+            "num_confident": 144,
+            "num_confident_wrong": 5
+          },
+          "PASS": {
+            "n": 300,
+            "accuracy": 0.9333,
+            "num_confident": 109,
+            "num_confident_wrong": 2
+          }
+        },
+        "confident_errors_by_source_and_label": {
+          "DROP / FAIL": 3,
+          "DROP / PASS": 1,
+          "FinanceBench / FAIL": 2,
+          "covidQA / PASS": 1
+        }
+      },
+      "both_llms_agree": {
+        "n": 504,
+        "by_source": {
+          "DROP": {
+            "n": 89,
+            "accuracy": 0.8202,
+            "num_confident": 35,
+            "num_confident_wrong": 3
+          },
+          "FinanceBench": {
+            "n": 94,
+            "accuracy": 0.766,
+            "num_confident": 24,
+            "num_confident_wrong": 1
+          },
+          "RAGTruth": {
+            "n": 72,
+            "accuracy": 0.9167,
+            "num_confident": 17,
+            "num_confident_wrong": 0
+          },
+          "covidQA": {
+            "n": 95,
+            "accuracy": 0.9684,
+            "num_confident": 80,
+            "num_confident_wrong": 0
+          },
+          "halueval": {
+            "n": 85,
+            "accuracy": 0.9294,
+            "num_confident": 54,
+            "num_confident_wrong": 0
+          },
+          "pubmedQA": {
+            "n": 69,
+            "accuracy": 0.9855,
+            "num_confident": 35,
+            "num_confident_wrong": 0
+          }
+        },
+        "by_label": {
+          "FAIL": {
+            "n": 266,
+            "accuracy": 0.8158,
+            "num_confident": 140,
+            "num_confident_wrong": 3
+          },
+          "PASS": {
+            "n": 238,
+            "accuracy": 0.979,
+            "num_confident": 105,
+            "num_confident_wrong": 1
+          }
+        },
+        "confident_errors_by_source_and_label": {
+          "DROP / FAIL": 2,
+          "DROP / PASS": 1,
+          "FinanceBench / FAIL": 1
         }
       }
     }

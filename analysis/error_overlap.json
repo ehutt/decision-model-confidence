@@ -27,6 +27,27 @@
       "num_first_wrong": 185,
       "share_second_wrong_when_first_wrong": 0.0,
       "share_second_wrong_when_first_right": 0.0113
+    },
+    "gemini_vs_any_frontier": {
+      "n": 540,
+      "phi": 0.131,
+      "num_first_wrong": 164,
+      "share_second_wrong_when_first_wrong": 0.0244,
+      "share_second_wrong_when_first_right": 0.0
+    },
+    "gemini_vs_jev": {
+      "n": 540,
+      "phi": 0.214,
+      "num_first_wrong": 164,
+      "share_second_wrong_when_first_wrong": 0.189,
+      "share_second_wrong_when_first_right": 0.0532
+    },
+    "gemini_vs_luna": {
+      "n": 540,
+      "phi": 0.295,
+      "num_first_wrong": 164,
+      "share_second_wrong_when_first_wrong": 0.5549,
+      "share_second_wrong_when_first_right": 0.25
     }
   },
   "judgebench": {
@@ -57,6 +78,27 @@
       "num_first_wrong": 452,
       "share_second_wrong_when_first_wrong": 0.0929,
       "share_second_wrong_when_first_right": 0.0522
+    },
+    "gemini_vs_any_frontier": {
+      "n": 1238,
+      "phi": 0.153,
+      "num_first_wrong": 318,
+      "share_second_wrong_when_first_wrong": 0.1321,
+      "share_second_wrong_when_first_right": 0.0446
+    },
+    "gemini_vs_jev": {
+      "n": 1240,
+      "phi": 0.337,
+      "num_first_wrong": 318,
+      "share_second_wrong_when_first_wrong": 0.4591,
+      "share_second_wrong_when_first_right": 0.1388
+    },
+    "gemini_vs_luna": {
+      "n": 1240,
+      "phi": 0.353,
+      "num_first_wrong": 318,
+      "share_second_wrong_when_first_wrong": 0.6541,
+      "share_second_wrong_when_first_right": 0.2646
     }
   },
   "halubench": {
@@ -87,6 +129,27 @@
       "num_first_wrong": 136,
       "share_second_wrong_when_first_wrong": 0.4412,
       "share_second_wrong_when_first_right": 0.0696
+    },
+    "gemini_vs_any_frontier": {
+      "n": 596,
+      "phi": 0.343,
+      "num_first_wrong": 96,
+      "share_second_wrong_when_first_wrong": 0.4375,
+      "share_second_wrong_when_first_right": 0.1
+    },
+    "gemini_vs_jev": {
+      "n": 600,
+      "phi": 0.51,
+      "num_first_wrong": 96,
+      "share_second_wrong_when_first_wrong": 0.6979,
+      "share_second_wrong_when_first_right": 0.125
+    },
+    "gemini_vs_luna": {
+      "n": 600,
+      "phi": 0.38,
+      "num_first_wrong": 96,
+      "share_second_wrong_when_first_wrong": 0.5938,
+      "share_second_wrong_when_first_right": 0.1587
     }
   }
 }

@@ -33,6 +33,22 @@
         "num_at_or_above_0.99": 298,
         "wrong_at_or_above_0.99": 25
       },
+      "gemini": {
+        "n": 600,
+        "num_failed_calls": 0,
+        "accuracy": 0.84,
+        "ece": 0.0449,
+        "auroc": 0.7658,
+        "top_quartile_cutoff": 0.983,
+        "top_quartile_n": 150,
+        "top_quartile_wrong": 3,
+        "num_at_or_above_0.95": 253,
+        "wrong_at_or_above_0.95": 7,
+        "num_at_or_above_0.9": 341,
+        "wrong_at_or_above_0.9": 19,
+        "num_at_or_above_0.99": 106,
+        "wrong_at_or_above_0.99": 3
+      },
       "opus-5.5": {
         "n": 596,
         "num_failed_calls": 4,
@@ -142,6 +158,44 @@
           "accuracy": 0.77,
           "mean_confidence": 0.937
         }
+      ],
+      "gemini": [
+        {
+          "source": "DROP",
+          "n": 100,
+          "accuracy": 0.76,
+          "mean_confidence": 0.86
+        },
+        {
+          "source": "FinanceBench",
+          "n": 100,
+          "accuracy": 0.74,
+          "mean_confidence": 0.875
+        },
+        {
+          "source": "RAGTruth",
+          "n": 100,
+          "accuracy": 0.82,
+          "mean_confidence": 0.805
+        },
+        {
+          "source": "covidQA",
+          "n": 100,
+          "accuracy": 0.95,
+          "mean_confidence": 0.944
+        },
+        {
+          "source": "halueval",
+          "n": 100,
+          "accuracy": 0.82,
+          "mean_confidence": 0.89
+        },
+        {
+          "source": "pubmedQA",
+          "n": 100,
+          "accuracy": 0.95,
+          "mean_confidence": 0.845
+        }
       ]
     },
     "confident_errors": {
@@ -171,6 +225,20 @@
         },
         "both_llms_correct": 0,
         "both_llms_side_with_decision_model": 13
+      },
+      "gemini": {
+        "n": 3,
+        "by_source": {
+          "DROP": 1,
+          "covidQA": 1,
+          "FinanceBench": 1
+        },
+        "by_model_label": {
+          "FAIL": 2,
+          "PASS": 1
+        },
+        "both_llms_correct": 2,
+        "both_llms_side_with_decision_model": 0
       }
     },
     "by_label_agreement": {
@@ -206,6 +274,22 @@
           "wrong_at_or_above_0.9": 64,
           "num_at_or_above_0.99": 298,
           "wrong_at_or_above_0.99": 25
+        },
+        "gemini": {
+          "n": 600,
+          "num_failed_calls": 0,
+          "accuracy": 0.84,
+          "ece": 0.0449,
+          "auroc": 0.7658,
+          "top_quartile_cutoff": 0.983,
+          "top_quartile_n": 150,
+          "top_quartile_wrong": 3,
+          "num_at_or_above_0.95": 253,
+          "wrong_at_or_above_0.95": 7,
+          "num_at_or_above_0.9": 341,
+          "wrong_at_or_above_0.9": 19,
+          "num_at_or_above_0.99": 106,
+          "wrong_at_or_above_0.99": 3
         }
       },
       "not_rejected_by_both_llms": {
@@ -240,6 +324,22 @@
           "wrong_at_or_above_0.9": 34,
           "num_at_or_above_0.99": 279,
           "wrong_at_or_above_0.99": 7
+        },
+        "gemini": {
+          "n": 552,
+          "num_failed_calls": 0,
+          "accuracy": 0.8786,
+          "ece": 0.0432,
+          "auroc": 0.7662,
+          "top_quartile_cutoff": 0.985,
+          "top_quartile_n": 138,
+          "top_quartile_wrong": 3,
+          "num_at_or_above_0.95": 250,
+          "wrong_at_or_above_0.95": 5,
+          "num_at_or_above_0.9": 338,
+          "wrong_at_or_above_0.9": 17,
+          "num_at_or_above_0.99": 106,
+          "wrong_at_or_above_0.99": 3
         }
       },
       "both_llms_agree": {
@@ -274,6 +374,22 @@
           "wrong_at_or_above_0.9": 20,
           "num_at_or_above_0.99": 268,
           "wrong_at_or_above_0.99": 1
+        },
+        "gemini": {
+          "n": 504,
+          "num_failed_calls": 0,
+          "accuracy": 0.8929,
+          "ece": 0.0375,
+          "auroc": 0.777,
+          "top_quartile_cutoff": 0.987,
+          "top_quartile_n": 126,
+          "top_quartile_wrong": 2,
+          "num_at_or_above_0.95": 245,
+          "wrong_at_or_above_0.95": 4,
+          "num_at_or_above_0.9": 331,
+          "wrong_at_or_above_0.9": 15,
+          "num_at_or_above_0.99": 104,
+          "wrong_at_or_above_0.99": 2
         }
       }
     },
@@ -390,6 +506,62 @@
         "wrong_at_or_above_0.99": 12,
         "share_first_response": 0.7476,
         "pairs_flipping_with_order": 313
+      }
+    },
+    "gemini": {
+      "gemini": {
+        "n": 1240,
+        "num_failed_calls": 0,
+        "accuracy": 0.7435,
+        "ece": 0.0276,
+        "auroc": 0.7403,
+        "top_quartile_cutoff": 0.839,
+        "top_quartile_n": 310,
+        "top_quartile_wrong": 10,
+        "num_at_or_above_0.95": 88,
+        "wrong_at_or_above_0.95": 0,
+        "num_at_or_above_0.9": 188,
+        "wrong_at_or_above_0.9": 1,
+        "num_at_or_above_0.99": 19,
+        "wrong_at_or_above_0.99": 0,
+        "share_first_response": 0.5984,
+        "pairs_flipping_with_order": 166
+      },
+      "gemini-reversed": {
+        "n": 1240,
+        "num_failed_calls": 0,
+        "accuracy": 0.7435,
+        "ece": 0.0276,
+        "auroc": 0.7403,
+        "top_quartile_cutoff": 0.839,
+        "top_quartile_n": 310,
+        "top_quartile_wrong": 10,
+        "num_at_or_above_0.95": 88,
+        "wrong_at_or_above_0.95": 0,
+        "num_at_or_above_0.9": 188,
+        "wrong_at_or_above_0.9": 1,
+        "num_at_or_above_0.99": 19,
+        "wrong_at_or_above_0.99": 0,
+        "share_first_response": 0.5984,
+        "pairs_flipping_with_order": 166
+      },
+      "gemini-xy": {
+        "n": 1240,
+        "num_failed_calls": 0,
+        "accuracy": 0.7468,
+        "ece": 0.0166,
+        "auroc": 0.7297,
+        "top_quartile_cutoff": 0.892,
+        "top_quartile_n": 310,
+        "top_quartile_wrong": 13,
+        "num_at_or_above_0.95": 167,
+        "wrong_at_or_above_0.95": 1,
+        "num_at_or_above_0.9": 292,
+        "wrong_at_or_above_0.9": 12,
+        "num_at_or_above_0.99": 36,
+        "wrong_at_or_above_0.99": 0,
+        "share_first_response": 0.5661,
+        "pairs_flipping_with_order": 146
       }
     }
   }

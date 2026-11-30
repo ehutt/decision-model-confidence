@@ -14,6 +14,7 @@ dependencies = [
   "pyarrow",
   "numpy",
   "scikit-learn",
+  "scipy",
   "matplotlib",
   "httpx",
 ]

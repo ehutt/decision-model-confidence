@@ -1,0 +1,1 @@
+id,model,expected,label,confidence,provider_confidence,error,depth,theory_type,num_facts,num_rules,correct,cluster,jev_label,jev_confidence,jev_correct,luna_label,luna_confidence,luna_correct,opus-5.5_label,opus-5.5_confidence,opus-5.5_correct,sol-6.1_label,sol-6.1_confidence,sol-6.1_correct

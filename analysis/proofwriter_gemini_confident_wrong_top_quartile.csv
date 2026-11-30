@@ -1,0 +1,6 @@
+id,model,expected,label,confidence,provider_confidence,error,depth,theory_type,num_facts,num_rules,correct,cluster,jev_label,jev_confidence,jev_correct,luna_label,luna_confidence,luna_correct,opus-5.5_label,opus-5.5_confidence,opus-5.5_correct,sol-6.1_label,sol-6.1_confidence,sol-6.1_correct
+RelNoneg-OWA-D5-383-q0,gemini,Unknown,True,0.9558052772900765,0.9558052772900765,,3,RelNoneg,14,9,False,RelNoneg-OWA-D5-383-q0,Unknown,0.94,True,True,0.73,False,Unknown,0.88,True,Unknown,1.0,True
+RelNoneg-OWA-D5-805-q0,gemini,Unknown,True,0.928308365704314,0.928308365704314,,3,RelNoneg,16,7,False,RelNoneg-OWA-D5-805-q0,Unknown,0.91,True,True,0.61,False,Unknown,0.9,True,Unknown,1.0,True
+RelNoneg-OWA-D5-420-q0,gemini,True,Unknown,0.9215277158246115,0.9215277158246115,,2,RelNoneg,12,5,False,RelNoneg-OWA-D5-420-q0,True,0.99,True,Unknown,0.89,False,True,0.99,True,True,1.0,True
+RelNoneg-OWA-D5-93-q0,gemini,True,Unknown,0.9180559283084462,0.9180559283084462,,5,RelNoneg,16,9,False,RelNoneg-OWA-D5-93-q0,True,0.95,True,Unknown,0.97,False,True,0.98,True,True,1.0,True
+RelNeg-OWA-D5-299-q0,gemini,Unknown,True,0.8947885037069833,0.8947885037069833,,3,RelNeg,12,5,False,RelNeg-OWA-D5-299-q0,Unknown,0.96,True,Unknown,0.86,True,Unknown,0.9,True,Unknown,1.0,True

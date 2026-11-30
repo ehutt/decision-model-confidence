@@ -1,0 +1,4 @@
+id,expected,label,confidence,error,source,correct,opus-5.5_correct,opus-5.5_answered,sol-6.1_correct,sol-6.1_answered
+0fd549d6-274e-4262-a1eb-22168dd2e3f6,PASS,FAIL,0.9921349992420474,,DROP,False,True,True,True,True
+covidqa-1833,PASS,FAIL,0.9932769932737647,,covidQA,False,False,True,True,True
+financebench_id_02984,FAIL,PASS,0.9917480889974194,,FinanceBench,False,True,True,True,True

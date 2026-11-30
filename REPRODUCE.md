@@ -20,13 +20,13 @@ The build is seeded, so it produces the same 2,380 items the results refer to.
 To rebuild every file in `analysis/`, run:
 
 ```bash
-uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py && uv run python src/error_patterns.py
+uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py && uv run python src/error_patterns.py && uv run python src/significance.py && uv run python src/llm_repeats.py
 ```
 
 To run the second, independent implementation, run:
 
 ```bash
-uv run python analysis/independent_check.py && uv run python analysis/independent_check_followup.py && uv run python analysis/independent_check_patterns.py
+for script in analysis/independent_check*.py; do uv run python "$script"; done
 ```
 
 To redraw the charts, run:
@@ -45,7 +45,7 @@ Set the API keys for the models you run:
 | Model argument | Environment variable |
 | --- | --- |
 | `jev` | `TYPESAFE_API_KEY` |
-| `luna`, `sol-6.1` | `OPENAI_API_KEY` |
+| `luna`, `sol-6.1`, `luna-llm`, `luna-llm-none` | `OPENAI_API_KEY` |
 | `opus-5.5` | `ANTHROPIC_API_KEY` |
 | `gemini` | `GOOGLE_GENERATIVE_AI_API_KEY` |
 
@@ -65,6 +65,8 @@ The options are:
   and labels without descriptions.
 - `--variant reversed` lists option B before option A. `--variant xy` renames A and B to X and Y. Both apply to
   JudgeBench only.
+- `--label-only` asks an LLM for the label with no self-reported confidence. Add `--tag=1` to `--tag=5` to name
+  each repeat.
 - `--limit N` runs the first N items.
 
 To run a decision model through every experiment in the study and rebuild the analysis, run:
@@ -73,8 +75,16 @@ To run a decision model through every experiment in the study and rebuild the an
 ./run_decision_model.sh jev
 ```
 
+To run an LLM once with a self-reported confidence and five times with the label only, run:
+
+```bash
+./run_llm_repeats.sh sol-6.1
+```
+
+The LLM arguments are `opus-5.5`, `sol-6.1`, `luna-llm` (gpt-6-luna as a text model at high reasoning effort), and
+`luna-llm-none` (the same model with reasoning off). The script skips any run whose results file is complete.
+
 ## Add another decision model
 
 Add a runner to `src/models.py` that returns a label and a probability for each label, and register it in
-`RUNNERS`. The analysis scripts pick up any run they find in `results/`. The `gemini` runner shows the shape, but
-it is untested.
+`RUNNERS`. The analysis scripts pick up any run they find in `results/`. The `gemini` runner shows the shape.

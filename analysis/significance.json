@@ -1,0 +1,2971 @@
+{
+  "notes": {
+    "bootstrap": "2000 resamples of clusters: JudgeBench pairs, ProofWriter theories, HaluBench items",
+    "difference": "first model minus second model",
+    "confident": "confidence >= 0.95"
+  },
+  "comparisons": {
+    "proofwriter: jev vs luna": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 171,
+        "only_second_correct": 37,
+        "p": 8.722681803044162e-22
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.9056,
+          "second": 0.6574,
+          "difference": 0.2481,
+          "ci95": [
+            0.1989,
+            0.298
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.0032,
+          "second": 0.17,
+          "difference": -0.1668,
+          "ci95": [
+            -0.2479,
+            -0.0951
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0,
+          "second": 0.1971,
+          "difference": -0.1971,
+          "ci95": [
+            -0.2826,
+            -0.1367
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.9021,
+          "second": 0.6047,
+          "difference": 0.2974,
+          "ci95": [
+            0.2414,
+            0.3567
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.0245,
+          "second": 0.1652,
+          "difference": -0.1407,
+          "ci95": [
+            -0.1763,
+            -0.0948
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          1,
+          313
+        ],
+        "second": [
+          17,
+          100
+        ],
+        "first_ci95": [
+          0.0006,
+          0.0179
+        ],
+        "second_ci95": [
+          0.1089,
+          0.2555
+        ],
+        "p_fisher": 1.6113014156617045e-10,
+        "sample_for_80pct_power": {
+          "needed_per_model": 41,
+          "have": [
+            313,
+            100
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          0,
+          163
+        ],
+        "second": [
+          27,
+          137
+        ],
+        "first_ci95": [
+          0.0,
+          0.023
+        ],
+        "second_ci95": [
+          0.1391,
+          0.2716
+        ],
+        "p_fisher": 1.3825482168808905e-10,
+        "sample_for_80pct_power": {
+          "needed_per_model": 32,
+          "have": [
+            163,
+            137
+          ]
+        }
+      }
+    },
+    "proofwriter: luna vs luna-llm-none": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 48,
+        "only_second_correct": 57,
+        "p": 0.43511449489230103
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6574,
+          "second": 0.6741,
+          "difference": -0.0167,
+          "ci95": [
+            -0.0551,
+            0.024
+          ],
+          "p_bootstrap": 0.441
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.17,
+          "second": 0.3259,
+          "difference": -0.1559,
+          "ci95": [
+            -0.2331,
+            -0.0783
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.1971,
+          "second": 0.322,
+          "difference": -0.125,
+          "ci95": [
+            -0.1843,
+            -0.0492
+          ],
+          "p_bootstrap": 0.002
+        },
+        "auroc": {
+          "first": 0.6047,
+          "second": 0.634,
+          "difference": -0.0293,
+          "ci95": [
+            -0.0797,
+            0.0176
+          ],
+          "p_bootstrap": 0.265
+        },
+        "calibration_error": {
+          "first": 0.1652,
+          "second": 0.3176,
+          "difference": -0.1524,
+          "ci95": [
+            -0.1946,
+            -0.1075
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          17,
+          100
+        ],
+        "second": [
+          176,
+          540
+        ],
+        "first_ci95": [
+          0.1089,
+          0.2555
+        ],
+        "second_ci95": [
+          0.2877,
+          0.3666
+        ],
+        "p_fisher": 0.0018989256917486671,
+        "sample_for_80pct_power": {
+          "needed_per_model": 117,
+          "have": [
+            100,
+            540
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          27,
+          137
+        ],
+        "second": [
+          171,
+          531
+        ],
+        "first_ci95": [
+          0.1391,
+          0.2716
+        ],
+        "second_ci95": [
+          0.2837,
+          0.3629
+        ],
+        "p_fisher": 0.004483687340749543,
+        "sample_for_80pct_power": {
+          "needed_per_model": 190,
+          "have": [
+            137,
+            531
+          ]
+        }
+      }
+    },
+    "proofwriter: luna vs luna-llm": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 3,
+        "only_second_correct": 177,
+        "p": 1.2687162527738467e-48
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6574,
+          "second": 0.9796,
+          "difference": -0.3222,
+          "ci95": [
+            -0.3631,
+            -0.2819
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.17,
+          "second": 0.0204,
+          "difference": 0.1496,
+          "ci95": [
+            0.0786,
+            0.2194
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.1971,
+          "second": 0.0087,
+          "difference": 0.1884,
+          "ci95": [
+            0.1248,
+            0.2664
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.6047,
+          "second": 0.6862,
+          "difference": -0.0815,
+          "ci95": [
+            -0.2251,
+            0.0785
+          ],
+          "p_bootstrap": 0.28
+        },
+        "calibration_error": {
+          "first": 0.1652,
+          "second": 0.0167,
+          "difference": 0.1485,
+          "ci95": [
+            0.1113,
+            0.1858
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          17,
+          100
+        ],
+        "second": [
+          11,
+          540
+        ],
+        "first_ci95": [
+          0.1089,
+          0.2555
+        ],
+        "second_ci95": [
+          0.0114,
+          0.0361
+        ],
+        "p_fisher": 2.804345449146049e-08,
+        "sample_for_80pct_power": {
+          "needed_per_model": 57,
+          "have": [
+            100,
+            540
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          27,
+          137
+        ],
+        "second": [
+          3,
+          345
+        ],
+        "first_ci95": [
+          0.1391,
+          0.2716
+        ],
+        "second_ci95": [
+          0.003,
+          0.0253
+        ],
+        "p_fisher": 4.376669941722648e-13,
+        "sample_for_80pct_power": {
+          "needed_per_model": 37,
+          "have": [
+            137,
+            345
+          ]
+        }
+      }
+    },
+    "proofwriter: luna-llm-none vs luna-llm": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 3,
+        "only_second_correct": 168,
+        "p": 5.5694536475959154e-46
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6741,
+          "second": 0.9796,
+          "difference": -0.3056,
+          "ci95": [
+            -0.3454,
+            -0.2653
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.3259,
+          "second": 0.0204,
+          "difference": 0.3056,
+          "ci95": [
+            0.2653,
+            0.3454
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.322,
+          "second": 0.0087,
+          "difference": 0.3133,
+          "ci95": [
+            0.2707,
+            0.3535
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.634,
+          "second": 0.6862,
+          "difference": -0.0522,
+          "ci95": [
+            -0.1906,
+            0.1015
+          ],
+          "p_bootstrap": 0.456
+        },
+        "calibration_error": {
+          "first": 0.3176,
+          "second": 0.0167,
+          "difference": 0.3009,
+          "ci95": [
+            0.2606,
+            0.3404
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          176,
+          540
+        ],
+        "second": [
+          11,
+          540
+        ],
+        "first_ci95": [
+          0.2877,
+          0.3666
+        ],
+        "second_ci95": [
+          0.0114,
+          0.0361
+        ],
+        "p_fisher": 4.748998214181529e-46,
+        "sample_for_80pct_power": {
+          "needed_per_model": 21,
+          "have": [
+            540,
+            540
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          171,
+          531
+        ],
+        "second": [
+          3,
+          345
+        ],
+        "first_ci95": [
+          0.2837,
+          0.3629
+        ],
+        "second_ci95": [
+          0.003,
+          0.0253
+        ],
+        "p_fisher": 1.5780273589787304e-38,
+        "sample_for_80pct_power": {
+          "needed_per_model": 19,
+          "have": [
+            531,
+            345
+          ]
+        }
+      }
+    },
+    "proofwriter: jev vs luna-llm": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 11,
+        "only_second_correct": 51,
+        "p": 2.775636864143019e-07
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.9056,
+          "second": 0.9796,
+          "difference": -0.0741,
+          "ci95": [
+            -0.1009,
+            -0.0465
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.0032,
+          "second": 0.0204,
+          "difference": -0.0172,
+          "ci95": [
+            -0.0306,
+            -0.0043
+          ],
+          "p_bootstrap": 0.009
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0,
+          "second": 0.0087,
+          "difference": -0.0087,
+          "ci95": [
+            -0.0199,
+            0.0
+          ],
+          "p_bootstrap": 0.106
+        },
+        "auroc": {
+          "first": 0.9021,
+          "second": 0.6862,
+          "difference": 0.2159,
+          "ci95": [
+            0.0806,
+            0.37
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.0245,
+          "second": 0.0167,
+          "difference": 0.0078,
+          "ci95": [
+            -0.0028,
+            0.0338
+          ],
+          "p_bootstrap": 0.098
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          1,
+          313
+        ],
+        "second": [
+          11,
+          540
+        ],
+        "first_ci95": [
+          0.0006,
+          0.0179
+        ],
+        "second_ci95": [
+          0.0114,
+          0.0361
+        ],
+        "p_fisher": 0.06524442960767146,
+        "sample_for_80pct_power": {
+          "needed_per_model": 616,
+          "have": [
+            313,
+            540
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          0,
+          163
+        ],
+        "second": [
+          3,
+          345
+        ],
+        "first_ci95": [
+          0.0,
+          0.023
+        ],
+        "second_ci95": [
+          0.003,
+          0.0253
+        ],
+        "p_fisher": 0.5546881949062445,
+        "sample_for_80pct_power": {
+          "needed_per_model": 895,
+          "have": [
+            163,
+            345
+          ]
+        }
+      }
+    },
+    "proofwriter: jev vs gemini": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 133,
+        "only_second_correct": 20,
+        "p": 1.1396946559943534e-21
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.9056,
+          "second": 0.6963,
+          "difference": 0.2093,
+          "ci95": [
+            0.1658,
+            0.2536
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.0032,
+          "second": 0.0097,
+          "difference": -0.0065,
+          "ci95": [
+            -0.03,
+            0.007
+          ],
+          "p_bootstrap": 0.749
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0,
+          "second": 0.037,
+          "difference": -0.037,
+          "ci95": [
+            -0.0667,
+            -0.0071
+          ],
+          "p_bootstrap": 0.032
+        },
+        "auroc": {
+          "first": 0.9021,
+          "second": 0.7692,
+          "difference": 0.1329,
+          "ci95": [
+            0.0857,
+            0.1807
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.0245,
+          "second": 0.0335,
+          "difference": -0.009,
+          "ci95": [
+            -0.0524,
+            0.0088
+          ],
+          "p_bootstrap": 0.186
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          1,
+          313
+        ],
+        "second": [
+          1,
+          103
+        ],
+        "first_ci95": [
+          0.0006,
+          0.0179
+        ],
+        "second_ci95": [
+          0.0017,
+          0.053
+        ],
+        "p_fisher": 0.4343373493975904,
+        "sample_for_80pct_power": {
+          "needed_per_model": 2368,
+          "have": [
+            313,
+            103
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          0,
+          163
+        ],
+        "second": [
+          5,
+          135
+        ],
+        "first_ci95": [
+          0.0,
+          0.023
+        ],
+        "second_ci95": [
+          0.0159,
+          0.0838
+        ],
+        "p_fisher": 0.018310561565026355,
+        "sample_for_80pct_power": {
+          "needed_per_model": 205,
+          "have": [
+            163,
+            135
+          ]
+        }
+      }
+    },
+    "proofwriter: luna vs gemini": {
+      "n": 540,
+      "num_clusters": 416,
+      "accuracy_mcnemar": {
+        "only_first_correct": 73,
+        "only_second_correct": 94,
+        "p": 0.12144802122959862
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6574,
+          "second": 0.6963,
+          "difference": -0.0389,
+          "ci95": [
+            -0.0846,
+            0.0074
+          ],
+          "p_bootstrap": 0.112
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.17,
+          "second": 0.0097,
+          "difference": 0.1603,
+          "ci95": [
+            0.0883,
+            0.2382
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.1971,
+          "second": 0.037,
+          "difference": 0.16,
+          "ci95": [
+            0.0997,
+            0.2442
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.6047,
+          "second": 0.7692,
+          "difference": -0.1645,
+          "ci95": [
+            -0.2219,
+            -0.1058
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.1652,
+          "second": 0.0335,
+          "difference": 0.1317,
+          "ci95": [
+            0.0718,
+            0.1565
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          17,
+          100
+        ],
+        "second": [
+          1,
+          103
+        ],
+        "first_ci95": [
+          0.1089,
+          0.2555
+        ],
+        "second_ci95": [
+          0.0017,
+          0.053
+        ],
+        "p_fisher": 3.1286925315452615e-05,
+        "sample_for_80pct_power": {
+          "needed_per_model": 47,
+          "have": [
+            100,
+            103
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          27,
+          137
+        ],
+        "second": [
+          5,
+          135
+        ],
+        "first_ci95": [
+          0.1391,
+          0.2716
+        ],
+        "second_ci95": [
+          0.0159,
+          0.0838
+        ],
+        "p_fisher": 4.3248118113925436e-05,
+        "sample_for_80pct_power": {
+          "needed_per_model": 60,
+          "have": [
+            137,
+            135
+          ]
+        }
+      }
+    },
+    "judgebench: jev vs luna": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 301,
+        "only_second_correct": 123,
+        "p": 2.6032078607741377e-18
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.779,
+          "second": 0.6355,
+          "difference": 0.1435,
+          "ci95": [
+            0.1137,
+            0.1742
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.0297,
+          "second": 0.1672,
+          "difference": -0.1375,
+          "ci95": [
+            -0.189,
+            -0.0885
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0388,
+          "second": 0.1672,
+          "difference": -0.1284,
+          "ci95": [
+            -0.1822,
+            -0.0841
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.7552,
+          "second": 0.6767,
+          "difference": 0.0786,
+          "ci95": [
+            0.0376,
+            0.1183
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.0195,
+          "second": 0.1733,
+          "difference": -0.1538,
+          "ci95": [
+            -0.1795,
+            -0.1116
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          6,
+          202
+        ],
+        "second": [
+          53,
+          317
+        ],
+        "first_ci95": [
+          0.0137,
+          0.0633
+        ],
+        "second_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "p_fisher": 3.3351334256531516e-07,
+        "sample_for_80pct_power": {
+          "needed_per_model": 70,
+          "have": [
+            202,
+            317
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          13,
+          335
+        ],
+        "second": [
+          53,
+          317
+        ],
+        "first_ci95": [
+          0.0228,
+          0.0653
+        ],
+        "second_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "p_fisher": 3.970242400438263e-08,
+        "sample_for_80pct_power": {
+          "needed_per_model": 85,
+          "have": [
+            335,
+            317
+          ]
+        }
+      }
+    },
+    "judgebench: luna vs luna-llm-none": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 141,
+        "only_second_correct": 216,
+        "p": 8.501237191432932e-05
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6355,
+          "second": 0.696,
+          "difference": -0.0605,
+          "ci95": [
+            -0.0863,
+            -0.0355
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.1672,
+          "second": 0.2942,
+          "difference": -0.127,
+          "ci95": [
+            -0.1711,
+            -0.0832
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.1672,
+          "second": 0.2924,
+          "difference": -0.1252,
+          "ci95": [
+            -0.1692,
+            -0.0771
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.6767,
+          "second": 0.5394,
+          "difference": 0.1373,
+          "ci95": [
+            0.0955,
+            0.1799
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.1733,
+          "second": 0.2724,
+          "difference": -0.0991,
+          "ci95": [
+            -0.1265,
+            -0.0741
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          53,
+          317
+        ],
+        "second": [
+          321,
+          1091
+        ],
+        "first_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "second_ci95": [
+          0.2679,
+          0.3219
+        ],
+        "p_fisher": 3.5541264392202106e-06,
+        "sample_for_80pct_power": {
+          "needed_per_model": 169,
+          "have": [
+            317,
+            1091
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          53,
+          317
+        ],
+        "second": [
+          274,
+          937
+        ],
+        "first_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "second_ci95": [
+          0.2642,
+          0.3223
+        ],
+        "p_fisher": 8.187728853908703e-06,
+        "sample_for_80pct_power": {
+          "needed_per_model": 174,
+          "have": [
+            317,
+            937
+          ]
+        }
+      }
+    },
+    "judgebench: luna vs luna-llm": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 44,
+        "only_second_correct": 384,
+        "p": 7.541366628575724e-69
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6355,
+          "second": 0.9097,
+          "difference": -0.2742,
+          "ci95": [
+            -0.3048,
+            -0.2459
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.1672,
+          "second": 0.0497,
+          "difference": 0.1175,
+          "ci95": [
+            0.0739,
+            0.1656
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.1672,
+          "second": 0.0248,
+          "difference": 0.1424,
+          "ci95": [
+            0.0997,
+            0.1925
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.6767,
+          "second": 0.8158,
+          "difference": -0.1391,
+          "ci95": [
+            -0.186,
+            -0.088
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.1733,
+          "second": 0.0512,
+          "difference": 0.1221,
+          "ci95": [
+            0.0922,
+            0.1481
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          53,
+          317
+        ],
+        "second": [
+          52,
+          1046
+        ],
+        "first_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "second_ci95": [
+          0.0381,
+          0.0646
+        ],
+        "p_fisher": 3.502654390490497e-10,
+        "sample_for_80pct_power": {
+          "needed_per_model": 107,
+          "have": [
+            317,
+            1046
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          53,
+          317
+        ],
+        "second": [
+          22,
+          888
+        ],
+        "first_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "second_ci95": [
+          0.0164,
+          0.0372
+        ],
+        "p_fisher": 1.0541183478086726e-16,
+        "sample_for_80pct_power": {
+          "needed_per_model": 64,
+          "have": [
+            317,
+            888
+          ]
+        }
+      }
+    },
+    "judgebench: luna-llm-none vs luna-llm": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 37,
+        "only_second_correct": 302,
+        "p": 7.965676350034296e-53
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.696,
+          "second": 0.9097,
+          "difference": -0.2137,
+          "ci95": [
+            -0.2435,
+            -0.1806
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.2942,
+          "second": 0.0497,
+          "difference": 0.2445,
+          "ci95": [
+            0.2108,
+            0.2765
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.2924,
+          "second": 0.0248,
+          "difference": 0.2676,
+          "ci95": [
+            0.2332,
+            0.2995
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.5394,
+          "second": 0.8158,
+          "difference": -0.2764,
+          "ci95": [
+            -0.3305,
+            -0.2229
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.2724,
+          "second": 0.0512,
+          "difference": 0.2212,
+          "ci95": [
+            0.1885,
+            0.2498
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          321,
+          1091
+        ],
+        "second": [
+          52,
+          1046
+        ],
+        "first_ci95": [
+          0.2679,
+          0.3219
+        ],
+        "second_ci95": [
+          0.0381,
+          0.0646
+        ],
+        "p_fisher": 1.3974187934391464e-54,
+        "sample_for_80pct_power": {
+          "needed_per_model": 34,
+          "have": [
+            1091,
+            1046
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          274,
+          937
+        ],
+        "second": [
+          22,
+          888
+        ],
+        "first_ci95": [
+          0.2642,
+          0.3223
+        ],
+        "second_ci95": [
+          0.0164,
+          0.0372
+        ],
+        "p_fisher": 2.448602690672921e-62,
+        "sample_for_80pct_power": {
+          "needed_per_model": 26,
+          "have": [
+            937,
+            888
+          ]
+        }
+      }
+    },
+    "judgebench: jev vs luna-llm": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 45,
+        "only_second_correct": 207,
+        "p": 5.19004133079733e-26
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.779,
+          "second": 0.9097,
+          "difference": -0.1306,
+          "ci95": [
+            -0.1613,
+            -0.1008
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.0297,
+          "second": 0.0497,
+          "difference": -0.02,
+          "ci95": [
+            -0.0439,
+            0.0084
+          ],
+          "p_bootstrap": 0.143
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0388,
+          "second": 0.0248,
+          "difference": 0.014,
+          "ci95": [
+            -0.0107,
+            0.0415
+          ],
+          "p_bootstrap": 0.333
+        },
+        "auroc": {
+          "first": 0.7552,
+          "second": 0.8158,
+          "difference": -0.0605,
+          "ci95": [
+            -0.1155,
+            -0.0076
+          ],
+          "p_bootstrap": 0.029
+        },
+        "calibration_error": {
+          "first": 0.0195,
+          "second": 0.0512,
+          "difference": -0.0317,
+          "ci95": [
+            -0.0537,
+            0.0003
+          ],
+          "p_bootstrap": 0.053
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          6,
+          202
+        ],
+        "second": [
+          52,
+          1046
+        ],
+        "first_ci95": [
+          0.0137,
+          0.0633
+        ],
+        "second_ci95": [
+          0.0381,
+          0.0646
+        ],
+        "p_fisher": 0.2737680397230064,
+        "sample_for_80pct_power": {
+          "needed_per_model": 1491,
+          "have": [
+            202,
+            1046
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          13,
+          335
+        ],
+        "second": [
+          22,
+          888
+        ],
+        "first_ci95": [
+          0.0228,
+          0.0653
+        ],
+        "second_ci95": [
+          0.0164,
+          0.0372
+        ],
+        "p_fisher": 0.1842643703325423,
+        "sample_for_80pct_power": {
+          "needed_per_model": 2451,
+          "have": [
+            335,
+            888
+          ]
+        }
+      }
+    },
+    "judgebench: jev vs gemini": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 172,
+        "only_second_correct": 128,
+        "p": 0.01291183563548992
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.779,
+          "second": 0.7435,
+          "difference": 0.0355,
+          "ci95": [
+            0.0081,
+            0.0629
+          ],
+          "p_bootstrap": 0.014
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.0297,
+          "second": 0.0,
+          "difference": 0.0297,
+          "ci95": [
+            0.0052,
+            0.0591
+          ],
+          "p_bootstrap": 0.014
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0388,
+          "second": 0.0323,
+          "difference": 0.0065,
+          "ci95": [
+            -0.0288,
+            0.0337
+          ],
+          "p_bootstrap": 0.859
+        },
+        "auroc": {
+          "first": 0.7552,
+          "second": 0.7403,
+          "difference": 0.0149,
+          "ci95": [
+            -0.025,
+            0.0571
+          ],
+          "p_bootstrap": 0.464
+        },
+        "calibration_error": {
+          "first": 0.0195,
+          "second": 0.0276,
+          "difference": -0.0081,
+          "ci95": [
+            -0.0311,
+            0.0152
+          ],
+          "p_bootstrap": 0.524
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          6,
+          202
+        ],
+        "second": [
+          0,
+          88
+        ],
+        "first_ci95": [
+          0.0137,
+          0.0633
+        ],
+        "second_ci95": [
+          0.0,
+          0.0418
+        ],
+        "p_fisher": 0.1827755084475042,
+        "sample_for_80pct_power": {
+          "needed_per_model": 257,
+          "have": [
+            202,
+            88
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          13,
+          335
+        ],
+        "second": [
+          10,
+          310
+        ],
+        "first_ci95": [
+          0.0228,
+          0.0653
+        ],
+        "second_ci95": [
+          0.0176,
+          0.0584
+        ],
+        "p_fisher": 0.6775524799743857,
+        "sample_for_80pct_power": {
+          "needed_per_model": 12544,
+          "have": [
+            335,
+            310
+          ]
+        }
+      }
+    },
+    "judgebench: luna vs gemini": {
+      "n": 1240,
+      "num_clusters": 620,
+      "accuracy_mcnemar": {
+        "only_first_correct": 110,
+        "only_second_correct": 244,
+        "p": 8.377626916402163e-13
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.6355,
+          "second": 0.7435,
+          "difference": -0.1081,
+          "ci95": [
+            -0.1387,
+            -0.079
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.1672,
+          "second": 0.0,
+          "difference": 0.1672,
+          "ci95": [
+            0.1218,
+            0.2154
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.1672,
+          "second": 0.0323,
+          "difference": 0.1349,
+          "ci95": [
+            0.0889,
+            0.1778
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.6767,
+          "second": 0.7403,
+          "difference": -0.0636,
+          "ci95": [
+            -0.1031,
+            -0.0262
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.1733,
+          "second": 0.0276,
+          "difference": 0.1457,
+          "ci95": [
+            0.1063,
+            0.1709
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          53,
+          317
+        ],
+        "second": [
+          0,
+          88
+        ],
+        "first_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "second_ci95": [
+          0.0,
+          0.0418
+        ],
+        "p_fisher": 1.170099366795616e-06,
+        "sample_for_80pct_power": {
+          "needed_per_model": 40,
+          "have": [
+            317,
+            88
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          53,
+          317
+        ],
+        "second": [
+          10,
+          310
+        ],
+        "first_ci95": [
+          0.1302,
+          0.2122
+        ],
+        "second_ci95": [
+          0.0176,
+          0.0584
+        ],
+        "p_fisher": 7.684176171447311e-09,
+        "sample_for_80pct_power": {
+          "needed_per_model": 74,
+          "have": [
+            317,
+            310
+          ]
+        }
+      }
+    },
+    "halubench: jev vs luna": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 42,
+        "only_second_correct": 35,
+        "p": 0.49438227369550003
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7833,
+          "second": 0.7717,
+          "difference": 0.0117,
+          "ci95": [
+            -0.0167,
+            0.04
+          ],
+          "p_bootstrap": 0.434
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.064,
+          "second": 0.1256,
+          "difference": -0.0616,
+          "ci95": [
+            -0.0919,
+            -0.0323
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0101,
+          "second": 0.0644,
+          "difference": -0.0543,
+          "ci95": [
+            -0.0863,
+            -0.0252
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.7952,
+          "second": 0.7442,
+          "difference": 0.051,
+          "ci95": [
+            0.0066,
+            0.0996
+          ],
+          "p_bootstrap": 0.026
+        },
+        "calibration_error": {
+          "first": 0.1057,
+          "second": 0.1412,
+          "difference": -0.0355,
+          "ci95": [
+            -0.0627,
+            -0.0074
+          ],
+          "p_bootstrap": 0.012
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          21,
+          328
+        ],
+        "second": [
+          49,
+          390
+        ],
+        "first_ci95": [
+          0.0423,
+          0.0959
+        ],
+        "second_ci95": [
+          0.0964,
+          0.1622
+        ],
+        "p_fisher": 0.0054773979478626505,
+        "sample_for_80pct_power": {
+          "needed_per_model": 351,
+          "have": [
+            328,
+            390
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          2,
+          199
+        ],
+        "second": [
+          15,
+          233
+        ],
+        "first_ci95": [
+          0.0028,
+          0.0359
+        ],
+        "second_ci95": [
+          0.0394,
+          0.1035
+        ],
+        "p_fisher": 0.004785597659241767,
+        "sample_for_80pct_power": {
+          "needed_per_model": 187,
+          "have": [
+            199,
+            233
+          ]
+        }
+      }
+    },
+    "halubench: luna vs luna-llm-none": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 29,
+        "only_second_correct": 26,
+        "p": 0.7877061896700431
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7717,
+          "second": 0.7667,
+          "difference": 0.005,
+          "ci95": [
+            -0.0184,
+            0.0283
+          ],
+          "p_bootstrap": 0.761
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.1256,
+          "second": 0.2314,
+          "difference": -0.1058,
+          "ci95": [
+            -0.137,
+            -0.0772
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0644,
+          "second": 0.2,
+          "difference": -0.1356,
+          "ci95": [
+            -0.1731,
+            -0.0997
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.7442,
+          "second": 0.5975,
+          "difference": 0.1467,
+          "ci95": [
+            0.0937,
+            0.2038
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.1412,
+          "second": 0.221,
+          "difference": -0.0798,
+          "ci95": [
+            -0.1009,
+            -0.0503
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          49,
+          390
+        ],
+        "second": [
+          137,
+          592
+        ],
+        "first_ci95": [
+          0.0964,
+          0.1622
+        ],
+        "second_ci95": [
+          0.1992,
+          0.2671
+        ],
+        "p_fisher": 2.9457601017086965e-05,
+        "sample_for_80pct_power": {
+          "needed_per_model": 202,
+          "have": [
+            390,
+            592
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          15,
+          233
+        ],
+        "second": [
+          99,
+          495
+        ],
+        "first_ci95": [
+          0.0394,
+          0.1035
+        ],
+        "second_ci95": [
+          0.1671,
+          0.2375
+        ],
+        "p_fisher": 1.0462963635297275e-06,
+        "sample_for_80pct_power": {
+          "needed_per_model": 94,
+          "have": [
+            233,
+            495
+          ]
+        }
+      }
+    },
+    "halubench: luna vs luna-llm": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 35,
+        "only_second_correct": 73,
+        "p": 0.00032583856112748064
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7717,
+          "second": 0.835,
+          "difference": -0.0633,
+          "ci95": [
+            -0.0983,
+            -0.0283
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.1256,
+          "second": 0.1439,
+          "difference": -0.0182,
+          "ci95": [
+            -0.0475,
+            0.0134
+          ],
+          "p_bootstrap": 0.224
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0644,
+          "second": 0.0882,
+          "difference": -0.0239,
+          "ci95": [
+            -0.0527,
+            0.0049
+          ],
+          "p_bootstrap": 0.114
+        },
+        "auroc": {
+          "first": 0.7442,
+          "second": 0.7467,
+          "difference": -0.0025,
+          "ci95": [
+            -0.0555,
+            0.0558
+          ],
+          "p_bootstrap": 0.932
+        },
+        "calibration_error": {
+          "first": 0.1412,
+          "second": 0.1477,
+          "difference": -0.0065,
+          "ci95": [
+            -0.0341,
+            0.0312
+          ],
+          "p_bootstrap": 0.919
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          49,
+          390
+        ],
+        "second": [
+          80,
+          556
+        ],
+        "first_ci95": [
+          0.0964,
+          0.1622
+        ],
+        "second_ci95": [
+          0.1172,
+          0.1755
+        ],
+        "p_fisher": 0.4425952748599066,
+        "sample_for_80pct_power": {
+          "needed_per_model": 5496,
+          "have": [
+            390,
+            556
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          15,
+          233
+        ],
+        "second": [
+          42,
+          476
+        ],
+        "first_ci95": [
+          0.0394,
+          0.1035
+        ],
+        "second_ci95": [
+          0.0659,
+          0.1171
+        ],
+        "p_fisher": 0.3057743658885691,
+        "sample_for_80pct_power": {
+          "needed_per_model": 1940,
+          "have": [
+            233,
+            476
+          ]
+        }
+      }
+    },
+    "halubench: luna-llm-none vs luna-llm": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 25,
+        "only_second_correct": 66,
+        "p": 2.0283289208145556e-05
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7667,
+          "second": 0.835,
+          "difference": -0.0683,
+          "ci95": [
+            -0.0983,
+            -0.0383
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.2314,
+          "second": 0.1439,
+          "difference": 0.0875,
+          "ci95": [
+            0.0583,
+            0.1166
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.2,
+          "second": 0.0882,
+          "difference": 0.1118,
+          "ci95": [
+            0.0787,
+            0.145
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.5975,
+          "second": 0.7467,
+          "difference": -0.1492,
+          "ci95": [
+            -0.2105,
+            -0.0889
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "calibration_error": {
+          "first": 0.221,
+          "second": 0.1477,
+          "difference": 0.0733,
+          "ci95": [
+            0.0429,
+            0.1038
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          137,
+          592
+        ],
+        "second": [
+          80,
+          556
+        ],
+        "first_ci95": [
+          0.1992,
+          0.2671
+        ],
+        "second_ci95": [
+          0.1172,
+          0.1755
+        ],
+        "p_fisher": 0.00015799840057503884,
+        "sample_for_80pct_power": {
+          "needed_per_model": 309,
+          "have": [
+            592,
+            556
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          99,
+          495
+        ],
+        "second": [
+          42,
+          476
+        ],
+        "first_ci95": [
+          0.1671,
+          0.2375
+        ],
+        "second_ci95": [
+          0.0659,
+          0.1171
+        ],
+        "p_fisher": 6.948141630271579e-07,
+        "sample_for_80pct_power": {
+          "needed_per_model": 152,
+          "have": [
+            495,
+            476
+          ]
+        }
+      }
+    },
+    "halubench: jev vs luna-llm": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 31,
+        "only_second_correct": 62,
+        "p": 0.0017127644224002386
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7833,
+          "second": 0.835,
+          "difference": -0.0517,
+          "ci95": [
+            -0.0833,
+            -0.0217
+          ],
+          "p_bootstrap": 0.001
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.064,
+          "second": 0.1439,
+          "difference": -0.0799,
+          "ci95": [
+            -0.1094,
+            -0.0503
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0101,
+          "second": 0.0882,
+          "difference": -0.0782,
+          "ci95": [
+            -0.1043,
+            -0.0528
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "auroc": {
+          "first": 0.7952,
+          "second": 0.7467,
+          "difference": 0.0485,
+          "ci95": [
+            -0.0043,
+            0.1028
+          ],
+          "p_bootstrap": 0.07
+        },
+        "calibration_error": {
+          "first": 0.1057,
+          "second": 0.1477,
+          "difference": -0.042,
+          "ci95": [
+            -0.0656,
+            -0.0059
+          ],
+          "p_bootstrap": 0.018
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          21,
+          328
+        ],
+        "second": [
+          80,
+          556
+        ],
+        "first_ci95": [
+          0.0423,
+          0.0959
+        ],
+        "second_ci95": [
+          0.1172,
+          0.1755
+        ],
+        "p_fisher": 0.0002715470656554696,
+        "sample_for_80pct_power": {
+          "needed_per_model": 226,
+          "have": [
+            328,
+            556
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          2,
+          199
+        ],
+        "second": [
+          42,
+          476
+        ],
+        "first_ci95": [
+          0.0028,
+          0.0359
+        ],
+        "second_ci95": [
+          0.0659,
+          0.1171
+        ],
+        "p_fisher": 4.746297203330351e-05,
+        "sample_for_80pct_power": {
+          "needed_per_model": 117,
+          "have": [
+            199,
+            476
+          ]
+        }
+      }
+    },
+    "halubench: jev vs gemini": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 29,
+        "only_second_correct": 63,
+        "p": 0.000509090224349734
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7833,
+          "second": 0.84,
+          "difference": -0.0567,
+          "ci95": [
+            -0.0867,
+            -0.0267
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.064,
+          "second": 0.0277,
+          "difference": 0.0364,
+          "ci95": [
+            0.0126,
+            0.0618
+          ],
+          "p_bootstrap": 0.002
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0101,
+          "second": 0.02,
+          "difference": -0.0099,
+          "ci95": [
+            -0.0371,
+            0.0147
+          ],
+          "p_bootstrap": 0.506
+        },
+        "auroc": {
+          "first": 0.7952,
+          "second": 0.7658,
+          "difference": 0.0294,
+          "ci95": [
+            -0.0211,
+            0.0823
+          ],
+          "p_bootstrap": 0.207
+        },
+        "calibration_error": {
+          "first": 0.1057,
+          "second": 0.0449,
+          "difference": 0.0608,
+          "ci95": [
+            0.0324,
+            0.0876
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          21,
+          328
+        ],
+        "second": [
+          7,
+          253
+        ],
+        "first_ci95": [
+          0.0423,
+          0.0959
+        ],
+        "second_ci95": [
+          0.0135,
+          0.056
+        ],
+        "p_fisher": 0.05043626364729093,
+        "sample_for_80pct_power": {
+          "needed_per_model": 516,
+          "have": [
+            328,
+            253
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          2,
+          199
+        ],
+        "second": [
+          3,
+          150
+        ],
+        "first_ci95": [
+          0.0028,
+          0.0359
+        ],
+        "second_ci95": [
+          0.0068,
+          0.0571
+        ],
+        "p_fisher": 0.655148054252608,
+        "sample_for_80pct_power": {
+          "needed_per_model": 2343,
+          "have": [
+            199,
+            150
+          ]
+        }
+      }
+    },
+    "halubench: luna vs gemini": {
+      "n": 600,
+      "num_clusters": 600,
+      "accuracy_mcnemar": {
+        "only_first_correct": 39,
+        "only_second_correct": 80,
+        "p": 0.00021548935986548756
+      },
+      "bootstrap": {
+        "accuracy": {
+          "first": 0.7717,
+          "second": 0.84,
+          "difference": -0.0683,
+          "ci95": [
+            -0.1033,
+            -0.035
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_at_0.95_or_higher": {
+          "first": 0.1256,
+          "second": 0.0277,
+          "difference": 0.098,
+          "ci95": [
+            0.0661,
+            0.1322
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "wrong_in_top_quartile": {
+          "first": 0.0644,
+          "second": 0.02,
+          "difference": 0.0444,
+          "ci95": [
+            0.0078,
+            0.0819
+          ],
+          "p_bootstrap": 0.019
+        },
+        "auroc": {
+          "first": 0.7442,
+          "second": 0.7658,
+          "difference": -0.0216,
+          "ci95": [
+            -0.0802,
+            0.0406
+          ],
+          "p_bootstrap": 0.448
+        },
+        "calibration_error": {
+          "first": 0.1412,
+          "second": 0.0449,
+          "difference": 0.0963,
+          "ci95": [
+            0.0617,
+            0.129
+          ],
+          "p_bootstrap": 0.0005
+        }
+      },
+      "wrong_at_0.95_or_higher": {
+        "first": [
+          49,
+          390
+        ],
+        "second": [
+          7,
+          253
+        ],
+        "first_ci95": [
+          0.0964,
+          0.1622
+        ],
+        "second_ci95": [
+          0.0135,
+          0.056
+        ],
+        "p_fisher": 5.997297223321461e-06,
+        "sample_for_80pct_power": {
+          "needed_per_model": 112,
+          "have": [
+            390,
+            253
+          ]
+        }
+      },
+      "wrong_in_top_quartile": {
+        "first": [
+          15,
+          233
+        ],
+        "second": [
+          3,
+          150
+        ],
+        "first_ci95": [
+          0.0394,
+          0.1035
+        ],
+        "second_ci95": [
+          0.0068,
+          0.0571
+        ],
+        "p_fisher": 0.04973731963859719,
+        "sample_for_80pct_power": {
+          "needed_per_model": 319,
+          "have": [
+            233,
+            150
+          ]
+        }
+      }
+    }
+  },
+  "subgroups": {
+    "proofwriter/jev: wrong at 0.95+, 2 to 5 steps vs 0 or 1": {
+      "first": [
+        1,
+        172
+      ],
+      "second": [
+        0,
+        141
+      ],
+      "p_fisher": 1.0
+    },
+    "proofwriter/jev: errors on Unknown items, negated vs positive statements": {
+      "first": [
+        39,
+        86
+      ],
+      "second": [
+        6,
+        94
+      ],
+      "p_fisher": 9.247016250531389e-10
+    },
+    "judgebench/jev: wrong at 0.95+, correct response second vs first": {
+      "first": [
+        1,
+        119
+      ],
+      "second": [
+        5,
+        83
+      ],
+      "p_fisher": 0.043778140239302835
+    },
+    "judgebench/jev: wrong at 0.95+, MMLU-Pro vs LiveBench and LiveCodeBench": {
+      "first": [
+        6,
+        133
+      ],
+      "second": [
+        0,
+        69
+      ],
+      "p_fisher": 0.09676412174665827
+    },
+    "judgebench/jev: pairs answered first-first vs second-second (sign test)": {
+      "first_in_both_orders": 20,
+      "second_in_both_orders": 68,
+      "p_binomial": 2.770265657008098e-07
+    },
+    "halubench/jev: wrong at 0.95+ on trusted labels, DROP vs other sources": {
+      "first": [
+        5,
+        37
+      ],
+      "second": [
+        0,
+        269
+      ],
+      "p_fisher": 2.0147478695437956e-05
+    },
+    "proofwriter/luna: wrong at 0.95+, 2 to 5 steps vs 0 or 1": {
+      "first": [
+        17,
+        43
+      ],
+      "second": [
+        0,
+        57
+      ],
+      "p_fisher": 6.333279802669306e-08
+    },
+    "proofwriter/luna: errors on Unknown items, negated vs positive statements": {
+      "first": [
+        15,
+        86
+      ],
+      "second": [
+        11,
+        94
+      ],
+      "p_fisher": 0.29584240684680235
+    },
+    "judgebench/luna: wrong at 0.95+, correct response second vs first": {
+      "first": [
+        41,
+        126
+      ],
+      "second": [
+        12,
+        191
+      ],
+      "p_fisher": 1.2836040823492155e-09
+    },
+    "judgebench/luna: wrong at 0.95+, MMLU-Pro vs LiveBench and LiveCodeBench": {
+      "first": [
+        28,
+        145
+      ],
+      "second": [
+        25,
+        172
+      ],
+      "p_fisher": 0.29134675370077556
+    },
+    "judgebench/luna: pairs answered first-first vs second-second (sign test)": {
+      "first_in_both_orders": 302,
+      "second_in_both_orders": 2,
+      "p_binomial": 2.8448810268083488e-87
+    },
+    "halubench/luna: wrong at 0.95+ on trusted labels, DROP vs other sources": {
+      "first": [
+        7,
+        42
+      ],
+      "second": [
+        5,
+        300
+      ],
+      "p_fisher": 0.00012948366615816304
+    },
+    "proofwriter/gemini: wrong at 0.95+, 2 to 5 steps vs 0 or 1": {
+      "first": [
+        1,
+        13
+      ],
+      "second": [
+        0,
+        90
+      ],
+      "p_fisher": 0.1262135922330097
+    },
+    "proofwriter/gemini: errors on Unknown items, negated vs positive statements": {
+      "first": [
+        48,
+        86
+      ],
+      "second": [
+        28,
+        94
+      ],
+      "p_fisher": 0.000505484704687576
+    },
+    "judgebench/gemini: wrong at 0.95+, correct response second vs first": {
+      "first": [
+        0,
+        49
+      ],
+      "second": [
+        0,
+        39
+      ],
+      "p_fisher": 1.0
+    },
+    "judgebench/gemini: wrong at 0.95+, MMLU-Pro vs LiveBench and LiveCodeBench": {
+      "first": [
+        0,
+        44
+      ],
+      "second": [
+        0,
+        44
+      ],
+      "p_fisher": 1.0
+    },
+    "judgebench/gemini: pairs answered first-first vs second-second (sign test)": {
+      "first_in_both_orders": 144,
+      "second_in_both_orders": 22,
+      "p_binomial": 3.632006880232359e-23
+    },
+    "halubench/gemini: wrong at 0.95+ on trusted labels, DROP vs other sources": {
+      "first": [
+        3,
+        35
+      ],
+      "second": [
+        1,
+        210
+      ],
+      "p_fisher": 0.00974091684474198
+    },
+    "halubench: wrong at 0.95+ on trusted labels, jev vs luna": {
+      "first": [
+        5,
+        306
+      ],
+      "second": [
+        12,
+        342
+      ],
+      "p_fisher": 0.14875025545622156,
+      "sample_for_80pct_power": {
+        "needed_per_model": 1115,
+        "have": [
+          306,
+          342
+        ]
+      }
+    },
+    "halubench: wrong at 0.95+ on trusted labels, jev vs gemini": {
+      "first": [
+        5,
+        306
+      ],
+      "second": [
+        4,
+        245
+      ],
+      "p_fisher": 1.0,
+      "sample_for_80pct_power": {
+        "needed_per_model": 1417529100,
+        "have": [
+          306,
+          245
+        ]
+      }
+    },
+    "halubench: wrong at 0.95+ on trusted labels, luna vs gemini": {
+      "first": [
+        12,
+        342
+      ],
+      "second": [
+        4,
+        245
+      ],
+      "p_fisher": 0.2048801805228268,
+      "sample_for_80pct_power": {
+        "needed_per_model": 1114,
+        "have": [
+          342,
+          245
+        ]
+      }
+    },
+    "judgebench: verdict flips with order, jev vs luna (McNemar on pairs)": {
+      "jev_flips": 88,
+      "luna_flips": 304,
+      "only_jev_flips": 36,
+      "only_luna_flips": 252,
+      "p": 4.432218060778477e-41
+    },
+    "judgebench: verdict flips with order, jev vs gemini (McNemar on pairs)": {
+      "jev_flips": 88,
+      "gemini_flips": 166,
+      "only_jev_flips": 48,
+      "only_gemini_flips": 126,
+      "p": 2.901034782387625e-09
+    },
+    "judgebench: verdict flips with order, luna vs gemini (McNemar on pairs)": {
+      "luna_flips": 304,
+      "gemini_flips": 166,
+      "only_luna_flips": 196,
+      "only_gemini_flips": 58,
+      "p": 1.0735048267465762e-18
+    }
+  },
+  "holm_adjusted": {
+    "judgebench/luna: pairs answered first-first vs second-second (sign test)": {
+      "p": 2.8448810268083488e-87,
+      "p_holm": 1.8776214776935102e-85,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna-llm-none vs luna-llm / wrong_in_top_quartile": {
+      "p": 2.448602690672921e-62,
+      "p_holm": 1.5915917489373987e-60,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna-llm-none vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 1.3974187934391464e-54,
+      "p_holm": 8.943480278010537e-53,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna-llm-none vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 4.748998214181529e-46,
+      "p_holm": 2.991868874934363e-44,
+      "significant_at_0.05": true
+    },
+    "judgebench: verdict flips with order, jev vs luna (McNemar on pairs)": {
+      "p": 4.432218060778477e-41,
+      "p_holm": 2.7479751976826558e-39,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna-llm-none vs luna-llm / wrong_in_top_quartile": {
+      "p": 1.5780273589787304e-38,
+      "p_holm": 9.625966889770256e-37,
+      "significant_at_0.05": true
+    },
+    "judgebench/gemini: pairs answered first-first vs second-second (sign test)": {
+      "p": 3.632006880232359e-23,
+      "p_holm": 2.1792041281394153e-21,
+      "significant_at_0.05": true
+    },
+    "judgebench: verdict flips with order, luna vs gemini (McNemar on pairs)": {
+      "p": 1.0735048267465762e-18,
+      "p_holm": 6.333678477804799e-17,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna vs luna-llm / wrong_in_top_quartile": {
+      "p": 1.0541183478086726e-16,
+      "p_holm": 6.113886417290301e-15,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna vs luna-llm / wrong_in_top_quartile": {
+      "p": 4.376669941722648e-13,
+      "p_holm": 2.4947018667819094e-11,
+      "significant_at_0.05": true
+    },
+    "proofwriter: jev vs luna / wrong_in_top_quartile": {
+      "p": 1.3825482168808905e-10,
+      "p_holm": 7.742270014532987e-09,
+      "significant_at_0.05": true
+    },
+    "proofwriter: jev vs luna / wrong_at_0.95_or_higher": {
+      "p": 1.6113014156617045e-10,
+      "p_holm": 8.862157786139375e-09,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 3.502654390490497e-10,
+      "p_holm": 1.8914333708648685e-08,
+      "significant_at_0.05": true
+    },
+    "proofwriter/jev: errors on Unknown items, negated vs positive statements": {
+      "p": 9.247016250531389e-10,
+      "p_holm": 4.9009186127816364e-08,
+      "significant_at_0.05": true
+    },
+    "judgebench/luna: wrong at 0.95+, correct response second vs first": {
+      "p": 1.2836040823492155e-09,
+      "p_holm": 6.67474122821592e-08,
+      "significant_at_0.05": true
+    },
+    "judgebench: verdict flips with order, jev vs gemini (McNemar on pairs)": {
+      "p": 2.901034782387625e-09,
+      "p_holm": 1.4795277390176888e-07,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna vs gemini / wrong_in_top_quartile": {
+      "p": 7.684176171447311e-09,
+      "p_holm": 3.8420880857236556e-07,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 2.804345449146049e-08,
+      "p_holm": 1.374129270081564e-06,
+      "significant_at_0.05": true
+    },
+    "judgebench: jev vs luna / wrong_in_top_quartile": {
+      "p": 3.970242400438263e-08,
+      "p_holm": 1.9057163522103664e-06,
+      "significant_at_0.05": true
+    },
+    "proofwriter/luna: wrong at 0.95+, 2 to 5 steps vs 0 or 1": {
+      "p": 6.333279802669306e-08,
+      "p_holm": 2.976641507254574e-06,
+      "significant_at_0.05": true
+    },
+    "judgebench/jev: pairs answered first-first vs second-second (sign test)": {
+      "p": 2.770265657008098e-07,
+      "p_holm": 1.274322202223725e-05,
+      "significant_at_0.05": true
+    },
+    "judgebench: jev vs luna / wrong_at_0.95_or_higher": {
+      "p": 3.3351334256531516e-07,
+      "p_holm": 1.5008100415439182e-05,
+      "significant_at_0.05": true
+    },
+    "halubench: luna-llm-none vs luna-llm / wrong_in_top_quartile": {
+      "p": 6.948141630271579e-07,
+      "p_holm": 3.057182317319495e-05,
+      "significant_at_0.05": true
+    },
+    "halubench: luna vs luna-llm-none / wrong_in_top_quartile": {
+      "p": 1.0462963635297275e-06,
+      "p_holm": 4.499074363177828e-05,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna vs gemini / wrong_at_0.95_or_higher": {
+      "p": 1.170099366795616e-06,
+      "p_holm": 4.914417340541587e-05,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna vs luna-llm-none / wrong_at_0.95_or_higher": {
+      "p": 3.5541264392202106e-06,
+      "p_holm": 0.00014571918400802864,
+      "significant_at_0.05": true
+    },
+    "halubench: luna vs gemini / wrong_at_0.95_or_higher": {
+      "p": 5.997297223321461e-06,
+      "p_holm": 0.00023989188893285842,
+      "significant_at_0.05": true
+    },
+    "judgebench: luna vs luna-llm-none / wrong_in_top_quartile": {
+      "p": 8.187728853908703e-06,
+      "p_holm": 0.0003193214253024394,
+      "significant_at_0.05": true
+    },
+    "halubench/jev: wrong at 0.95+ on trusted labels, DROP vs other sources": {
+      "p": 2.0147478695437956e-05,
+      "p_holm": 0.0007656041904266424,
+      "significant_at_0.05": true
+    },
+    "halubench: luna vs luna-llm-none / wrong_at_0.95_or_higher": {
+      "p": 2.9457601017086965e-05,
+      "p_holm": 0.0010899312376322177,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna vs gemini / wrong_at_0.95_or_higher": {
+      "p": 3.1286925315452615e-05,
+      "p_holm": 0.0011263293113562942,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna vs gemini / wrong_in_top_quartile": {
+      "p": 4.3248118113925436e-05,
+      "p_holm": 0.0015136841339873904,
+      "significant_at_0.05": true
+    },
+    "halubench: jev vs luna-llm / wrong_in_top_quartile": {
+      "p": 4.746297203330351e-05,
+      "p_holm": 0.0016137410491323194,
+      "significant_at_0.05": true
+    },
+    "halubench/luna: wrong at 0.95+ on trusted labels, DROP vs other sources": {
+      "p": 0.00012948366615816304,
+      "p_holm": 0.00427296098321938,
+      "significant_at_0.05": true
+    },
+    "halubench: luna-llm-none vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 0.00015799840057503884,
+      "p_holm": 0.005055948818401243,
+      "significant_at_0.05": true
+    },
+    "halubench: jev vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 0.0002715470656554696,
+      "p_holm": 0.008417959035319557,
+      "significant_at_0.05": true
+    },
+    "proofwriter/gemini: errors on Unknown items, negated vs positive statements": {
+      "p": 0.000505484704687576,
+      "p_holm": 0.01516454114062728,
+      "significant_at_0.05": true
+    },
+    "proofwriter: luna vs luna-llm-none / wrong_at_0.95_or_higher": {
+      "p": 0.0018989256917486671,
+      "p_holm": 0.055068845060711344,
+      "significant_at_0.05": false
+    },
+    "proofwriter: luna vs luna-llm-none / wrong_in_top_quartile": {
+      "p": 0.004483687340749543,
+      "p_holm": 0.12554324554098722,
+      "significant_at_0.05": false
+    },
+    "halubench: jev vs luna / wrong_in_top_quartile": {
+      "p": 0.004785597659241767,
+      "p_holm": 0.1292111367995277,
+      "significant_at_0.05": false
+    },
+    "halubench: jev vs luna / wrong_at_0.95_or_higher": {
+      "p": 0.0054773979478626505,
+      "p_holm": 0.14241234664442892,
+      "significant_at_0.05": false
+    },
+    "halubench/gemini: wrong at 0.95+ on trusted labels, DROP vs other sources": {
+      "p": 0.00974091684474198,
+      "p_holm": 0.2435229211185495,
+      "significant_at_0.05": false
+    },
+    "proofwriter: jev vs gemini / wrong_in_top_quartile": {
+      "p": 0.018310561565026355,
+      "p_holm": 0.4394534775606325,
+      "significant_at_0.05": false
+    },
+    "judgebench/jev: wrong at 0.95+, correct response second vs first": {
+      "p": 0.043778140239302835,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: luna vs gemini / wrong_in_top_quartile": {
+      "p": 0.04973731963859719,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: jev vs gemini / wrong_at_0.95_or_higher": {
+      "p": 0.05043626364729093,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "proofwriter: jev vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 0.06524442960767146,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench/jev: wrong at 0.95+, MMLU-Pro vs LiveBench and LiveCodeBench": {
+      "p": 0.09676412174665827,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "proofwriter/gemini: wrong at 0.95+, 2 to 5 steps vs 0 or 1": {
+      "p": 0.1262135922330097,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: wrong at 0.95+ on trusted labels, jev vs luna": {
+      "p": 0.14875025545622156,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench: jev vs gemini / wrong_at_0.95_or_higher": {
+      "p": 0.1827755084475042,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench: jev vs luna-llm / wrong_in_top_quartile": {
+      "p": 0.1842643703325423,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: wrong at 0.95+ on trusted labels, luna vs gemini": {
+      "p": 0.2048801805228268,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench: jev vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 0.2737680397230064,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench/luna: wrong at 0.95+, MMLU-Pro vs LiveBench and LiveCodeBench": {
+      "p": 0.29134675370077556,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "proofwriter/luna: errors on Unknown items, negated vs positive statements": {
+      "p": 0.29584240684680235,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: luna vs luna-llm / wrong_in_top_quartile": {
+      "p": 0.3057743658885691,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "proofwriter: jev vs gemini / wrong_at_0.95_or_higher": {
+      "p": 0.4343373493975904,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: luna vs luna-llm / wrong_at_0.95_or_higher": {
+      "p": 0.4425952748599066,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "proofwriter: jev vs luna-llm / wrong_in_top_quartile": {
+      "p": 0.5546881949062445,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: jev vs gemini / wrong_in_top_quartile": {
+      "p": 0.655148054252608,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench: jev vs gemini / wrong_in_top_quartile": {
+      "p": 0.6775524799743857,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "proofwriter/jev: wrong at 0.95+, 2 to 5 steps vs 0 or 1": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench/gemini: wrong at 0.95+, correct response second vs first": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "judgebench/gemini: wrong at 0.95+, MMLU-Pro vs LiveBench and LiveCodeBench": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    },
+    "halubench: wrong at 0.95+ on trusted labels, jev vs gemini": {
+      "p": 1.0,
+      "p_holm": 1.0,
+      "significant_at_0.05": false
+    }
+  }
+}

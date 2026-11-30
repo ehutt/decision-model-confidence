@@ -1,6 +1,6 @@
 """Run one model on one study dataset as a Phoenix experiment.
 
-Usage: run_experiment.py <dataset> <model> [--limit N] [--concurrency N] [--tag TAG]
+Usage: run_experiment.py <dataset> <model> [--limit N] [--concurrency N] [--tag TAG] [--label-only]
 
 Model outputs are cached in results/<dataset>/<model><tag>.jsonl so a rerun
 replays finished items instead of calling the model again.
@@ -15,7 +15,7 @@ from typing import Any
 
 import httpx
 from models import (
-    REASONING_EFFORT,
+    LLM_REASONING_EFFORTS,
     REQUESTED_MODEL_IDS,
     map_xy_result_to_ab,
     rename_ab_to_xy,
@@ -83,9 +83,19 @@ async def main() -> None:
         default=None,
         help="reversed: list the answer options in the opposite order. xy: rename JudgeBench A/B to X/Y",
     )
+    parser.add_argument(
+        "--label-only",
+        action="store_true",
+        help="ask an LLM for the label with no self-reported confidence; use --tag=1 to --tag=5 for repeats",
+    )
     args = parser.parse_args()
 
+    is_llm = args.model in LLM_REASONING_EFFORTS
+    if args.label_only and not is_llm:
+        parser.error("--label-only applies to LLMs only")
     items = load_items(args.dataset)
+    if args.label_only:
+        args.tag = f"-vote{args.tag}"
     if args.drop_in:
         args.tag = f"-dropin{args.tag}"
     if args.variant:
@@ -114,6 +124,8 @@ async def main() -> None:
             item = rename_ab_to_xy(item)
         if args.drop_in:
             item = to_drop_in(item)
+        if args.label_only:
+            item = {**item, "label_only": True}
         result = await run_timed(args.model, item)
         if args.variant == "xy":
             result = map_xy_result_to_ab(result)
@@ -129,22 +141,30 @@ async def main() -> None:
     def confidence(output: dict[str, Any]) -> float:
         return float(output.get("confidence") or 0.0)
 
-    is_llm = args.model in ("opus-5.5", "sol-6.1")
+    if not is_llm:
+        confidence_definition = "probability of chosen label"
+    elif args.label_only:
+        confidence_definition = "none (label only)"
+    else:
+        confidence_definition = "self-reported"
+    evaluators: dict[str, Any] = {"correct": correct}
+    if not args.label_only:
+        evaluators["confidence"] = confidence
     await client.experiments.run_experiment(
         dataset=phoenix_dataset,
         task=task,
-        evaluators={"correct": correct, "confidence": confidence},
+        evaluators=evaluators,
         experiment_name=f"{args.model}{args.tag}",
         experiment_description=(
             f"{REQUESTED_MODEL_IDS[args.model]} on {args.dataset}; "
-            + ("reasoning LLM, self-reported confidence" if is_llm else "decision model, native choice question")
+            + (f"LLM, {confidence_definition} confidence" if is_llm else "decision model, native choice question")
         ),
         experiment_metadata={
             "study": "decision-model-confidence",
             "model": REQUESTED_MODEL_IDS[args.model],
             "kind": "llm" if is_llm else "decision",
-            "reasoning_effort": REASONING_EFFORT if is_llm else None,
-            "confidence_definition": "self-reported" if is_llm else "probability of chosen label",
+            "reasoning_effort": LLM_REASONING_EFFORTS.get(args.model),
+            "confidence_definition": confidence_definition,
             "prompt_form": "drop-in (phoenix-evals style)" if args.drop_in else "native",
             "variant": args.variant,
         },

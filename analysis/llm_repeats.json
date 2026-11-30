@@ -1,0 +1,1513 @@
+{
+  "num_repeats": 5,
+  "confident_threshold": 0.95,
+  "proofwriter": {
+    "llms": {
+      "opus-5.5": {
+        "n": 540,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.9926,
+          "mean_single_label_only_answer": 0.9893,
+          "majority_of_five": 0.9889
+        },
+        "stability": {
+          "share_unanimous": 0.9907,
+          "num_not_unanimous": 5,
+          "share_where_majority_differs_from_self_report_label": 0.0074
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            2,
+            4
+          ],
+          "0.8": [
+            1,
+            1
+          ],
+          "1.0": [
+            3,
+            535
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9477,
+          "share_at_0.95_or_higher": 0.7,
+          "wrong_at_0.95_or_higher": [
+            0,
+            378
+          ],
+          "auroc": 0.9928,
+          "calibration_error": 0.0507,
+          "mean_confidence_when_unanimous": 0.9506,
+          "mean_confidence_when_not_unanimous": 0.64,
+          "at_0.95_or_higher_when_not_unanimous": [
+            0,
+            5
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.7453,
+          "calibration_error": 0.0093,
+          "wrong_when_all_five_match": [
+            2,
+            534
+          ],
+          "wrong_when_fewer_match": [
+            2,
+            6
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            -0.0025,
+            0.4981
+          ],
+          "p_bootstrap": 0.19385
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.1876,
+          "p": 1.1396153377968311e-05
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 1.68,
+            "input_tokens": 686.93,
+            "output_tokens": 77.97,
+            "dollars_per_1000_answers": 4.307
+          },
+          "label_only": {
+            "latency_s": 1.58,
+            "input_tokens": 636.93,
+            "output_tokens": 66.86,
+            "dollars_per_1000_answers": 3.885
+          }
+        }
+      },
+      "sol-6.1": {
+        "n": 540,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 1.0,
+          "mean_single_label_only_answer": 1.0,
+          "majority_of_five": 1.0
+        },
+        "stability": {
+          "share_unanimous": 1.0,
+          "num_not_unanimous": 0,
+          "share_where_majority_differs_from_self_report_label": 0.0
+        },
+        "majority_wrong_by_agreement": {
+          "1.0": [
+            0,
+            540
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 1.0,
+          "share_at_0.95_or_higher": 1.0,
+          "wrong_at_0.95_or_higher": [
+            0,
+            540
+          ],
+          "auroc": null,
+          "calibration_error": 0.0,
+          "mean_confidence_when_unanimous": 1.0,
+          "mean_confidence_when_not_unanimous": null,
+          "at_0.95_or_higher_when_not_unanimous": [
+            0,
+            0
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": null,
+          "calibration_error": 0.0,
+          "wrong_when_all_five_match": [
+            0,
+            540
+          ],
+          "wrong_when_fewer_match": [
+            0,
+            0
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": null,
+          "p_bootstrap": null
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": null,
+          "p": null
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 2.21,
+            "input_tokens": 333.69,
+            "output_tokens": 59.42,
+            "dollars_per_1000_answers": 1.262
+          },
+          "label_only": {
+            "latency_s": 2.01,
+            "input_tokens": 308.69,
+            "output_tokens": 51.83,
+            "dollars_per_1000_answers": 1.136
+          }
+        }
+      },
+      "luna-llm": {
+        "n": 540,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.9796,
+          "mean_single_label_only_answer": 0.9837,
+          "majority_of_five": 0.9907
+        },
+        "stability": {
+          "share_unanimous": 0.9481,
+          "num_not_unanimous": 28,
+          "share_where_majority_differs_from_self_report_label": 0.0222
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            5,
+            10
+          ],
+          "0.8": [
+            0,
+            18
+          ],
+          "1.0": [
+            0,
+            512
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9963,
+          "share_at_0.95_or_higher": 1.0,
+          "wrong_at_0.95_or_higher": [
+            11,
+            540
+          ],
+          "auroc": 0.6862,
+          "calibration_error": 0.0167,
+          "mean_confidence_when_unanimous": 0.9964,
+          "mean_confidence_when_not_unanimous": 0.9957,
+          "at_0.95_or_higher_when_not_unanimous": [
+            28,
+            28
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.9978,
+          "calibration_error": 0.0089,
+          "wrong_when_all_five_match": [
+            0,
+            506
+          ],
+          "wrong_when_fewer_match": [
+            11,
+            34
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            -0.4583,
+            -0.1751
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.0603,
+          "p": 0.16171049656192235
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 1.78,
+            "input_tokens": 333.69,
+            "output_tokens": 145.36,
+            "dollars_per_1000_answers": 0.106
+          },
+          "label_only": {
+            "latency_s": 1.62,
+            "input_tokens": 308.69,
+            "output_tokens": 134.15,
+            "dollars_per_1000_answers": 0.098
+          }
+        }
+      },
+      "luna-llm-none": {
+        "n": 540,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.6741,
+          "mean_single_label_only_answer": 0.6793,
+          "majority_of_five": 0.687
+        },
+        "stability": {
+          "share_unanimous": 0.8389,
+          "num_not_unanimous": 87,
+          "share_where_majority_differs_from_self_report_label": 0.0981
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            18,
+            39
+          ],
+          "0.8": [
+            17,
+            48
+          ],
+          "1.0": [
+            134,
+            453
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9916,
+          "share_at_0.95_or_higher": 1.0,
+          "wrong_at_0.95_or_higher": [
+            176,
+            540
+          ],
+          "auroc": 0.634,
+          "calibration_error": 0.3176,
+          "mean_confidence_when_unanimous": 0.9919,
+          "mean_confidence_when_not_unanimous": 0.9902,
+          "at_0.95_or_higher_when_not_unanimous": [
+            87,
+            87
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.566,
+          "calibration_error": 0.267,
+          "wrong_when_all_five_match": [
+            127,
+            433
+          ],
+          "wrong_when_fewer_match": [
+            49,
+            107
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.0231,
+            0.1126
+          ],
+          "p_bootstrap": 0.005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.1917,
+          "p": 7.262793778896144e-06
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 0.85,
+            "input_tokens": 333.69,
+            "output_tokens": 18.65,
+            "dollars_per_1000_answers": 0.043
+          },
+          "label_only": {
+            "latency_s": 0.87,
+            "input_tokens": 308.69,
+            "output_tokens": 13.0,
+            "dollars_per_1000_answers": 0.037
+          }
+        }
+      }
+    },
+    "decision_vs_llm": {
+      "jev vs opus-5.5": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.9019,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4305,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 1
+      },
+      "jev vs sol-6.1": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.9056,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4134,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 1,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "jev vs luna-llm": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.8963,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4477,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 1,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "jev vs luna-llm-none": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6352,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3036,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 1,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "luna vs opus-5.5": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6463,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.1658,
+        "decision_confident_errors": 17,
+        "of_those_llm_unanimous_and_correct": 17,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "luna vs sol-6.1": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6574,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.1722,
+        "decision_confident_errors": 17,
+        "of_those_llm_unanimous_and_correct": 17,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "luna vs luna-llm": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6593,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.1827,
+        "decision_confident_errors": 17,
+        "of_those_llm_unanimous_and_correct": 17,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "luna vs luna-llm-none": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.8241,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3321,
+        "decision_confident_errors": 17,
+        "of_those_llm_unanimous_and_correct": 2,
+        "of_those_llm_majority_also_wrong": 11
+      },
+      "gemini vs opus-5.5": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.7074,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4357,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 1,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "gemini vs sol-6.1": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6963,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4288,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 1,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "gemini vs luna-llm": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6944,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4333,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 1,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "gemini vs luna-llm-none": {
+        "n": 540,
+        "share_same_label_as_llm_majority": 0.6759,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3682,
+        "decision_confident_errors": 1,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 1
+      }
+    },
+    "answer_shape": {
+      "opus-5.5, self-report run": {
+        "errors": 4,
+        "errors_answering_unknown_when_provable": 0,
+        "errors_asserting_when_unknown": 4,
+        "accuracy_at_0_or_1_steps": 0.9944,
+        "accuracy_at_2_to_5_steps": 0.9917
+      },
+      "opus-5.5, majority of five": {
+        "errors": 6,
+        "errors_answering_unknown_when_provable": 0,
+        "errors_asserting_when_unknown": 6,
+        "accuracy_at_0_or_1_steps": 1.0,
+        "accuracy_at_2_to_5_steps": 0.9833
+      },
+      "sol-6.1, self-report run": {
+        "errors": 0,
+        "errors_answering_unknown_when_provable": 0,
+        "errors_asserting_when_unknown": 0,
+        "accuracy_at_0_or_1_steps": 1.0,
+        "accuracy_at_2_to_5_steps": 1.0
+      },
+      "sol-6.1, majority of five": {
+        "errors": 0,
+        "errors_answering_unknown_when_provable": 0,
+        "errors_asserting_when_unknown": 0,
+        "accuracy_at_0_or_1_steps": 1.0,
+        "accuracy_at_2_to_5_steps": 1.0
+      },
+      "luna-llm, self-report run": {
+        "errors": 11,
+        "errors_answering_unknown_when_provable": 9,
+        "errors_asserting_when_unknown": 2,
+        "accuracy_at_0_or_1_steps": 1.0,
+        "accuracy_at_2_to_5_steps": 0.9694
+      },
+      "luna-llm, majority of five": {
+        "errors": 5,
+        "errors_answering_unknown_when_provable": 5,
+        "errors_asserting_when_unknown": 0,
+        "accuracy_at_0_or_1_steps": 1.0,
+        "accuracy_at_2_to_5_steps": 0.9861
+      },
+      "luna-llm-none, self-report run": {
+        "errors": 176,
+        "errors_answering_unknown_when_provable": 153,
+        "errors_asserting_when_unknown": 21,
+        "accuracy_at_0_or_1_steps": 0.8944,
+        "accuracy_at_2_to_5_steps": 0.5639
+      },
+      "luna-llm-none, majority of five": {
+        "errors": 169,
+        "errors_answering_unknown_when_provable": 143,
+        "errors_asserting_when_unknown": 25,
+        "accuracy_at_0_or_1_steps": 0.9111,
+        "accuracy_at_2_to_5_steps": 0.575
+      },
+      "jev": {
+        "errors": 51,
+        "errors_answering_unknown_when_provable": 5,
+        "errors_asserting_when_unknown": 45,
+        "accuracy_at_0_or_1_steps": 0.9389,
+        "accuracy_at_2_to_5_steps": 0.8889
+      },
+      "luna": {
+        "errors": 185,
+        "errors_answering_unknown_when_provable": 157,
+        "errors_asserting_when_unknown": 26,
+        "accuracy_at_0_or_1_steps": 0.8889,
+        "accuracy_at_2_to_5_steps": 0.5417
+      },
+      "gemini": {
+        "errors": 164,
+        "errors_answering_unknown_when_provable": 53,
+        "errors_asserting_when_unknown": 76,
+        "accuracy_at_0_or_1_steps": 0.8889,
+        "accuracy_at_2_to_5_steps": 0.6
+      }
+    },
+    "luna_decisions_api_vs_luna_llm_no_reasoning": {
+      "n": 540,
+      "accuracy_decisions_api": 0.6574,
+      "accuracy_llm_single_answer": 0.6793,
+      "accuracy_llm_majority_of_five": 0.687,
+      "share_same_label": 0.8241,
+      "mean_total_variation_between_probabilities_and_vote_shares": 0.2846,
+      "mean_decision_probability_of_chosen_label": 0.7664,
+      "mean_llm_share_for_that_label": 0.8159,
+      "calibration_error_decision_probability": 0.1652,
+      "calibration_error_llm_agreement": 0.2663,
+      "auroc_decision_probability": 0.6047,
+      "auroc_llm_agreement": 0.5351
+    },
+    "mean_per_call_decision_models": {
+      "jev": {
+        "latency_s": 0.1,
+        "input_tokens": 560.69,
+        "dollars_per_1000_answers": 0.024
+      },
+      "luna": {
+        "latency_s": 0.18,
+        "input_tokens": 354.69,
+        "dollars_per_1000_answers": 0.035
+      },
+      "gemini": {
+        "latency_s": 0.32,
+        "input_tokens": 332.53,
+        "dollars_per_1000_answers": 0.033
+      }
+    }
+  },
+  "judgebench": {
+    "llms": {
+      "opus-5.5": {
+        "n": 1238,
+        "num_dropped_for_a_failed_call": 2,
+        "accuracy": {
+          "self_report_run": 0.9612,
+          "mean_single_label_only_answer": 0.9601,
+          "majority_of_five": 0.9604
+        },
+        "stability": {
+          "share_unanimous": 0.9612,
+          "num_not_unanimous": 48,
+          "share_where_majority_differs_from_self_report_label": 0.017
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            9,
+            18
+          ],
+          "0.8": [
+            14,
+            30
+          ],
+          "1.0": [
+            26,
+            1190
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.8878,
+          "share_at_0.95_or_higher": 0.4693,
+          "wrong_at_0.95_or_higher": [
+            0,
+            581
+          ],
+          "auroc": 0.9327,
+          "calibration_error": 0.0768,
+          "mean_confidence_when_unanimous": 0.895,
+          "mean_confidence_when_not_unanimous": 0.7098,
+          "at_0.95_or_higher_when_not_unanimous": [
+            0,
+            48
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.7276,
+          "calibration_error": 0.0302,
+          "wrong_when_all_five_match": [
+            25,
+            1185
+          ],
+          "wrong_when_fewer_match": [
+            23,
+            53
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.1112,
+            0.3012
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.2897,
+          "p": 2.262918294234487e-25
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 3.51,
+            "input_tokens": 2101.99,
+            "output_tokens": 273.13,
+            "dollars_per_1000_answers": 13.871
+          },
+          "label_only": {
+            "latency_s": 3.2,
+            "input_tokens": 2051.95,
+            "output_tokens": 246.11,
+            "dollars_per_1000_answers": 13.13
+          }
+        }
+      },
+      "sol-6.1": {
+        "n": 1240,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.9492,
+          "mean_single_label_only_answer": 0.9523,
+          "majority_of_five": 0.954
+        },
+        "stability": {
+          "share_unanimous": 0.9766,
+          "num_not_unanimous": 29,
+          "share_where_majority_differs_from_self_report_label": 0.0145
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            4,
+            10
+          ],
+          "0.8": [
+            6,
+            19
+          ],
+          "1.0": [
+            47,
+            1211
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9666,
+          "share_at_0.95_or_higher": 0.8758,
+          "wrong_at_0.95_or_higher": [
+            19,
+            1086
+          ],
+          "auroc": 0.8956,
+          "calibration_error": 0.0316,
+          "mean_confidence_when_unanimous": 0.9715,
+          "mean_confidence_when_not_unanimous": 0.7628,
+          "at_0.95_or_higher_when_not_unanimous": [
+            3,
+            29
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.6595,
+          "calibration_error": 0.0416,
+          "wrong_when_all_five_match": [
+            42,
+            1201
+          ],
+          "wrong_when_fewer_match": [
+            21,
+            39
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.1668,
+            0.3004
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.2885,
+          "p": 3.4221098807742583e-25
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 5.65,
+            "input_tokens": 1316.99,
+            "output_tokens": 230.26,
+            "dollars_per_1000_answers": 4.937
+          },
+          "label_only": {
+            "latency_s": 4.2,
+            "input_tokens": 1291.99,
+            "output_tokens": 176.19,
+            "dollars_per_1000_answers": 4.346
+          }
+        }
+      },
+      "luna-llm": {
+        "n": 1240,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.9097,
+          "mean_single_label_only_answer": 0.9084,
+          "majority_of_five": 0.9153
+        },
+        "stability": {
+          "share_unanimous": 0.9129,
+          "num_not_unanimous": 108,
+          "share_where_majority_differs_from_self_report_label": 0.0315
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            17,
+            33
+          ],
+          "0.8": [
+            15,
+            75
+          ],
+          "1.0": [
+            73,
+            1132
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9529,
+          "share_at_0.95_or_higher": 0.8435,
+          "wrong_at_0.95_or_higher": [
+            52,
+            1046
+          ],
+          "auroc": 0.8158,
+          "calibration_error": 0.0512,
+          "mean_confidence_when_unanimous": 0.9621,
+          "mean_confidence_when_not_unanimous": 0.8564,
+          "at_0.95_or_higher_when_not_unanimous": [
+            47,
+            108
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.6686,
+          "calibration_error": 0.0642,
+          "wrong_when_all_five_match": [
+            68,
+            1120
+          ],
+          "wrong_when_fewer_match": [
+            44,
+            120
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.085,
+            0.2054
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.3511,
+          "p": 2.79452961032142e-37
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 6.01,
+            "input_tokens": 1316.99,
+            "output_tokens": 786.91,
+            "dollars_per_1000_answers": 0.525
+          },
+          "label_only": {
+            "latency_s": 5.95,
+            "input_tokens": 1291.99,
+            "output_tokens": 764.54,
+            "dollars_per_1000_answers": 0.511
+          }
+        }
+      },
+      "luna-llm-none": {
+        "n": 1240,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.696,
+          "mean_single_label_only_answer": 0.695,
+          "majority_of_five": 0.7016
+        },
+        "stability": {
+          "share_unanimous": 0.7419,
+          "num_not_unanimous": 320,
+          "share_where_majority_differs_from_self_report_label": 0.1266
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            57,
+            113
+          ],
+          "0.8": [
+            82,
+            207
+          ],
+          "1.0": [
+            231,
+            920
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9654,
+          "share_at_0.95_or_higher": 0.8798,
+          "wrong_at_0.95_or_higher": [
+            321,
+            1091
+          ],
+          "auroc": 0.5394,
+          "calibration_error": 0.2724,
+          "mean_confidence_when_unanimous": 0.9682,
+          "mean_confidence_when_not_unanimous": 0.9573,
+          "at_0.95_or_higher_when_not_unanimous": [
+            276,
+            320
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.6137,
+          "calibration_error": 0.2285,
+          "wrong_when_all_five_match": [
+            211,
+            876
+          ],
+          "wrong_when_fewer_match": [
+            166,
+            364
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            -0.1212,
+            -0.0318
+          ],
+          "p_bootstrap": 0.002
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.0273,
+          "p": 0.3375119705704013
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 0.92,
+            "input_tokens": 1316.99,
+            "output_tokens": 18.91,
+            "dollars_per_1000_answers": 0.141
+          },
+          "label_only": {
+            "latency_s": 0.88,
+            "input_tokens": 1291.99,
+            "output_tokens": 13.0,
+            "dollars_per_1000_answers": 0.136
+          }
+        }
+      }
+    },
+    "decision_vs_llm": {
+      "jev vs opus-5.5": {
+        "n": 1238,
+        "share_same_label_as_llm_majority": 0.7795,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3663,
+        "decision_confident_errors": 6,
+        "of_those_llm_unanimous_and_correct": 5,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "jev vs sol-6.1": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.7927,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3912,
+        "decision_confident_errors": 6,
+        "of_those_llm_unanimous_and_correct": 3,
+        "of_those_llm_majority_also_wrong": 3
+      },
+      "jev vs luna-llm": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.8024,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4083,
+        "decision_confident_errors": 6,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 6
+      },
+      "jev vs luna-llm-none": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.7645,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.413,
+        "decision_confident_errors": 6,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 6
+      },
+      "luna vs opus-5.5": {
+        "n": 1238,
+        "share_same_label_as_llm_majority": 0.6357,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3069,
+        "decision_confident_errors": 53,
+        "of_those_llm_unanimous_and_correct": 46,
+        "of_those_llm_majority_also_wrong": 3
+      },
+      "luna vs sol-6.1": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.6331,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3297,
+        "decision_confident_errors": 53,
+        "of_those_llm_unanimous_and_correct": 44,
+        "of_those_llm_majority_also_wrong": 6
+      },
+      "luna vs luna-llm": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.6508,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3686,
+        "decision_confident_errors": 53,
+        "of_those_llm_unanimous_and_correct": 32,
+        "of_those_llm_majority_also_wrong": 17
+      },
+      "luna vs luna-llm-none": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.7226,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.5038,
+        "decision_confident_errors": 53,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 50
+      },
+      "gemini vs opus-5.5": {
+        "n": 1238,
+        "share_same_label_as_llm_majority": 0.7456,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3789,
+        "decision_confident_errors": 0,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "gemini vs sol-6.1": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.746,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3861,
+        "decision_confident_errors": 0,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "gemini vs luna-llm": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.7444,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3948,
+        "decision_confident_errors": 0,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 0
+      },
+      "gemini vs luna-llm-none": {
+        "n": 1240,
+        "share_same_label_as_llm_majority": 0.7129,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4351,
+        "decision_confident_errors": 0,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 0
+      }
+    },
+    "answer_shape": {
+      "opus-5.5, self-report run": {
+        "share_picking_first_response": 0.5048,
+        "pairs": 619,
+        "pairs_same_letter_in_both_orders": 16
+      },
+      "opus-5.5, majority of five": {
+        "share_picking_first_response": 0.5024,
+        "pairs": 619,
+        "pairs_same_letter_in_both_orders": 9
+      },
+      "sol-6.1, self-report run": {
+        "share_picking_first_response": 0.496,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 15
+      },
+      "sol-6.1, majority of five": {
+        "share_picking_first_response": 0.4944,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 17
+      },
+      "luna-llm, self-report run": {
+        "share_picking_first_response": 0.5016,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 30
+      },
+      "luna-llm, majority of five": {
+        "share_picking_first_response": 0.4944,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 15
+      },
+      "luna-llm-none, self-report run": {
+        "share_picking_first_response": 0.4863,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 157
+      },
+      "luna-llm-none, majority of five": {
+        "share_picking_first_response": 0.5016,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 162
+      },
+      "jev": {
+        "share_picking_first_response": 0.4613,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 88
+      },
+      "luna": {
+        "share_picking_first_response": 0.7419,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 304
+      },
+      "gemini": {
+        "share_picking_first_response": 0.5984,
+        "pairs": 620,
+        "pairs_same_letter_in_both_orders": 166
+      }
+    },
+    "luna_decisions_api_vs_luna_llm_no_reasoning": {
+      "n": 1240,
+      "accuracy_decisions_api": 0.6355,
+      "accuracy_llm_single_answer": 0.695,
+      "accuracy_llm_majority_of_five": 0.7016,
+      "share_same_label": 0.7226,
+      "mean_total_variation_between_probabilities_and_vote_shares": 0.2598,
+      "mean_decision_probability_of_chosen_label": 0.8088,
+      "mean_llm_share_for_that_label": 0.7176,
+      "calibration_error_decision_probability": 0.1733,
+      "calibration_error_llm_agreement": 0.2285,
+      "auroc_decision_probability": 0.6767,
+      "auroc_llm_agreement": 0.5877
+    },
+    "mean_per_call_decision_models": {
+      "jev": {
+        "latency_s": 0.1,
+        "input_tokens": 1624.27,
+        "dollars_per_1000_answers": 0.068
+      },
+      "luna": {
+        "latency_s": 0.19,
+        "input_tokens": 1338.99,
+        "dollars_per_1000_answers": 0.134
+      },
+      "gemini": {
+        "latency_s": 0.33,
+        "input_tokens": 1411.55,
+        "dollars_per_1000_answers": 0.141
+      }
+    }
+  },
+  "halubench": {
+    "llms": {
+      "opus-5.5": {
+        "n": 596,
+        "num_dropped_for_a_failed_call": 4,
+        "accuracy": {
+          "self_report_run": 0.901,
+          "mean_single_label_only_answer": 0.895,
+          "majority_of_five": 0.896
+        },
+        "stability": {
+          "share_unanimous": 0.9631,
+          "num_not_unanimous": 22,
+          "share_where_majority_differs_from_self_report_label": 0.0319
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            3,
+            9
+          ],
+          "0.8": [
+            8,
+            13
+          ],
+          "1.0": [
+            51,
+            574
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.8962,
+          "share_at_0.95_or_higher": 0.505,
+          "wrong_at_0.95_or_higher": [
+            5,
+            301
+          ],
+          "auroc": 0.8487,
+          "calibration_error": 0.0236,
+          "mean_confidence_when_unanimous": 0.9059,
+          "mean_confidence_when_not_unanimous": 0.6441,
+          "at_0.95_or_higher_when_not_unanimous": [
+            0,
+            22
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.5692,
+          "calibration_error": 0.0963,
+          "wrong_when_all_five_match": [
+            49,
+            569
+          ],
+          "wrong_when_fewer_match": [
+            10,
+            27
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.2226,
+            0.3372
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.3304,
+          "p": 1.2044332936631923e-16
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 2.04,
+            "input_tokens": 1849.03,
+            "output_tokens": 101.87,
+            "dollars_per_1000_answers": 9.433
+          },
+          "label_only": {
+            "latency_s": 1.97,
+            "input_tokens": 1799.03,
+            "output_tokens": 96.38,
+            "dollars_per_1000_answers": 9.124
+          }
+        }
+      },
+      "sol-6.1": {
+        "n": 600,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.8633,
+          "mean_single_label_only_answer": 0.8653,
+          "majority_of_five": 0.8667
+        },
+        "stability": {
+          "share_unanimous": 0.98,
+          "num_not_unanimous": 12,
+          "share_where_majority_differs_from_self_report_label": 0.01
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            3,
+            8
+          ],
+          "0.8": [
+            2,
+            4
+          ],
+          "1.0": [
+            75,
+            588
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9897,
+          "share_at_0.95_or_higher": 0.9433,
+          "wrong_at_0.95_or_higher": [
+            65,
+            566
+          ],
+          "auroc": 0.8467,
+          "calibration_error": 0.1264,
+          "mean_confidence_when_unanimous": 0.992,
+          "mean_confidence_when_not_unanimous": 0.8775,
+          "at_0.95_or_higher_when_not_unanimous": [
+            0,
+            12
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.5431,
+          "calibration_error": 0.1287,
+          "wrong_when_all_five_match": [
+            74,
+            586
+          ],
+          "wrong_when_fewer_match": [
+            8,
+            14
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.2593,
+            0.3461
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.2822,
+          "p": 1.895017756200996e-12
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 2.43,
+            "input_tokens": 1071.04,
+            "output_tokens": 74.86,
+            "dollars_per_1000_answers": 2.891
+          },
+          "label_only": {
+            "latency_s": 2.23,
+            "input_tokens": 1046.04,
+            "output_tokens": 65.14,
+            "dollars_per_1000_answers": 2.743
+          }
+        }
+      },
+      "luna-llm": {
+        "n": 600,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.835,
+          "mean_single_label_only_answer": 0.836,
+          "majority_of_five": 0.8317
+        },
+        "stability": {
+          "share_unanimous": 0.935,
+          "num_not_unanimous": 39,
+          "share_where_majority_differs_from_self_report_label": 0.0267
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            16,
+            26
+          ],
+          "0.8": [
+            7,
+            13
+          ],
+          "1.0": [
+            78,
+            561
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9827,
+          "share_at_0.95_or_higher": 0.9267,
+          "wrong_at_0.95_or_higher": [
+            80,
+            556
+          ],
+          "auroc": 0.7467,
+          "calibration_error": 0.1477,
+          "mean_confidence_when_unanimous": 0.9864,
+          "mean_confidence_when_not_unanimous": 0.9297,
+          "at_0.95_or_higher_when_not_unanimous": [
+            15,
+            39
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.5917,
+          "calibration_error": 0.1467,
+          "wrong_when_all_five_match": [
+            77,
+            559
+          ],
+          "wrong_when_fewer_match": [
+            22,
+            41
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            0.1125,
+            0.1987
+          ],
+          "p_bootstrap": 0.0005
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.4622,
+          "p": 4.350171137522425e-33
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 1.56,
+            "input_tokens": 1071.04,
+            "output_tokens": 131.34,
+            "dollars_per_1000_answers": 0.173
+          },
+          "label_only": {
+            "latency_s": 1.51,
+            "input_tokens": 1046.04,
+            "output_tokens": 109.67,
+            "dollars_per_1000_answers": 0.159
+          }
+        }
+      },
+      "luna-llm-none": {
+        "n": 600,
+        "num_dropped_for_a_failed_call": 0,
+        "accuracy": {
+          "self_report_run": 0.7667,
+          "mean_single_label_only_answer": 0.7617,
+          "majority_of_five": 0.765
+        },
+        "stability": {
+          "share_unanimous": 0.8983,
+          "num_not_unanimous": 61,
+          "share_where_majority_differs_from_self_report_label": 0.055
+        },
+        "majority_wrong_by_agreement": {
+          "0.6": [
+            10,
+            25
+          ],
+          "0.8": [
+            18,
+            36
+          ],
+          "1.0": [
+            113,
+            539
+          ]
+        },
+        "self_report": {
+          "mean_confidence": 0.9876,
+          "share_at_0.95_or_higher": 0.9867,
+          "wrong_at_0.95_or_higher": [
+            137,
+            592
+          ],
+          "auroc": 0.5975,
+          "calibration_error": 0.221,
+          "mean_confidence_when_unanimous": 0.9879,
+          "mean_confidence_when_not_unanimous": 0.9849,
+          "at_0.95_or_higher_when_not_unanimous": [
+            60,
+            61
+          ]
+        },
+        "agreement_with_self_report_label": {
+          "auroc": 0.5783,
+          "calibration_error": 0.2123,
+          "wrong_when_all_five_match": [
+            106,
+            526
+          ],
+          "wrong_when_fewer_match": [
+            34,
+            74
+          ]
+        },
+        "self_report_auroc_minus_agreement_auroc": {
+          "ci95": [
+            -0.0355,
+            0.0702
+          ],
+          "p_bootstrap": 0.483
+        },
+        "spearman_self_confidence_vs_agreement": {
+          "rho": 0.1391,
+          "p": 0.00063420170803928
+        },
+        "mean_per_call": {
+          "self_report": {
+            "latency_s": 0.9,
+            "input_tokens": 1071.04,
+            "output_tokens": 18.91,
+            "dollars_per_1000_answers": 0.117
+          },
+          "label_only": {
+            "latency_s": 0.86,
+            "input_tokens": 1046.04,
+            "output_tokens": 13.0,
+            "dollars_per_1000_answers": 0.111
+          }
+        }
+      }
+    },
+    "decision_vs_llm": {
+      "jev vs opus-5.5": {
+        "n": 596,
+        "share_same_label_as_llm_majority": 0.8406,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4484,
+        "decision_confident_errors": 21,
+        "of_those_llm_unanimous_and_correct": 7,
+        "of_those_llm_majority_also_wrong": 14
+      },
+      "jev vs sol-6.1": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.86,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4368,
+        "decision_confident_errors": 21,
+        "of_those_llm_unanimous_and_correct": 5,
+        "of_those_llm_majority_also_wrong": 16
+      },
+      "jev vs luna-llm": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.8483,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4683,
+        "decision_confident_errors": 21,
+        "of_those_llm_unanimous_and_correct": 5,
+        "of_those_llm_majority_also_wrong": 16
+      },
+      "jev vs luna-llm-none": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.8917,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4447,
+        "decision_confident_errors": 21,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 21
+      },
+      "luna vs opus-5.5": {
+        "n": 596,
+        "share_same_label_as_llm_majority": 0.8289,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4686,
+        "decision_confident_errors": 49,
+        "of_those_llm_unanimous_and_correct": 15,
+        "of_those_llm_majority_also_wrong": 32
+      },
+      "luna vs sol-6.1": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.8217,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4938,
+        "decision_confident_errors": 49,
+        "of_those_llm_unanimous_and_correct": 13,
+        "of_those_llm_majority_also_wrong": 36
+      },
+      "luna vs luna-llm": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.8267,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4888,
+        "decision_confident_errors": 49,
+        "of_those_llm_unanimous_and_correct": 12,
+        "of_those_llm_majority_also_wrong": 36
+      },
+      "luna vs luna-llm-none": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.9067,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4968,
+        "decision_confident_errors": 49,
+        "of_those_llm_unanimous_and_correct": 2,
+        "of_those_llm_majority_also_wrong": 45
+      },
+      "gemini vs opus-5.5": {
+        "n": 596,
+        "share_same_label_as_llm_majority": 0.8423,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.3886,
+        "decision_confident_errors": 7,
+        "of_those_llm_unanimous_and_correct": 4,
+        "of_those_llm_majority_also_wrong": 3
+      },
+      "gemini vs sol-6.1": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.8267,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.434,
+        "decision_confident_errors": 7,
+        "of_those_llm_unanimous_and_correct": 4,
+        "of_those_llm_majority_also_wrong": 3
+      },
+      "gemini vs luna-llm": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.7917,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4826,
+        "decision_confident_errors": 7,
+        "of_those_llm_unanimous_and_correct": 3,
+        "of_those_llm_majority_also_wrong": 4
+      },
+      "gemini vs luna-llm-none": {
+        "n": 600,
+        "share_same_label_as_llm_majority": 0.8017,
+        "spearman_decision_probability_vs_llm_share_for_that_label": 0.4835,
+        "decision_confident_errors": 7,
+        "of_those_llm_unanimous_and_correct": 0,
+        "of_those_llm_majority_also_wrong": 7
+      }
+    },
+    "answer_shape": {
+      "opus-5.5, self-report run": {},
+      "opus-5.5, majority of five": {},
+      "sol-6.1, self-report run": {},
+      "sol-6.1, majority of five": {},
+      "luna-llm, self-report run": {},
+      "luna-llm, majority of five": {},
+      "luna-llm-none, self-report run": {},
+      "luna-llm-none, majority of five": {},
+      "jev": {},
+      "luna": {},
+      "gemini": {}
+    },
+    "luna_decisions_api_vs_luna_llm_no_reasoning": {
+      "n": 600,
+      "accuracy_decisions_api": 0.7717,
+      "accuracy_llm_single_answer": 0.7617,
+      "accuracy_llm_majority_of_five": 0.765,
+      "share_same_label": 0.9067,
+      "mean_total_variation_between_probabilities_and_vote_shares": 0.112,
+      "mean_decision_probability_of_chosen_label": 0.9129,
+      "mean_llm_share_for_that_label": 0.9007,
+      "calibration_error_decision_probability": 0.1412,
+      "calibration_error_llm_agreement": 0.2063,
+      "auroc_decision_probability": 0.7442,
+      "auroc_llm_agreement": 0.5626
+    },
+    "mean_per_call_decision_models": {
+      "jev": {
+        "latency_s": 0.1,
+        "input_tokens": 1412.48,
+        "dollars_per_1000_answers": 0.059
+      },
+      "luna": {
+        "latency_s": 0.25,
+        "input_tokens": 1093.04,
+        "dollars_per_1000_answers": 0.109
+      },
+      "gemini": {
+        "latency_s": 0.32,
+        "input_tokens": 1163.68,
+        "dollars_per_1000_answers": 0.116
+      }
+    }
+  }
+}

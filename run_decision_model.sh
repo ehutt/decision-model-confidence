@@ -24,4 +24,6 @@ uv run python src/followup.py > /dev/null
 uv run python src/followup_new_runs.py > /dev/null
 uv run python src/error_overlap.py > /dev/null
 uv run python src/error_patterns.py > /dev/null
+uv run python src/significance.py > /dev/null
+uv run python src/llm_repeats.py > /dev/null
 echo "Done. Results are in analysis/summary.json, analysis/followup.json, and analysis/followup_new_runs.json."
