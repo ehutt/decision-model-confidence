@@ -6,18 +6,21 @@ the rest to a bigger model or a person.
 
 I tested whether you can trust it. I ran three decision models, Jev (TypeSafe), Luna (OpenAI's Decisions API), and
 Gemini Decision 1 (Google), on 2,380 questions across three tasks, and looked at the answers each model was most
-sure about. Four LLM setups answered the same questions as a reference.
+sure about. Four LLM setups answered the same questions as a reference. For a quick read, see
+[TLDR.md](TLDR.md).
 
 **The short answer:** two of the three are rarely confidently wrong on any task. Luna is the exception. On tasks
 that need more than one reasoning step, it is wrong on 17% to 20% of the answers in its own top confidence
 quartile. Jev is wrong on 0% and 3.9%, and Gemini on 3.7% and 3.2%. The cause is answering in one pass, not the
 Decisions API: the same Luna model makes the same mistakes as a text model with reasoning off, and scores 98% on
-the logic task with reasoning on.
+the logic task with reasoning on. On an ordinary judge task all three do better, in a clear order: Jev is wrong on
+0.7% of its answers at 0.95 or higher, Gemini on 2.0%, and Luna on 4.8%.
 
 ## Findings
 
-1. **On a faithfulness check, all three hold up.** They score 77% to 84%. After setting aside labels that both
-   frontier models reject, each is wrong on 2% to 7% of its answers at 0.95 or higher.
+1. **On a faithfulness check, all three hold up, in a clear order.** They score 75% to 84%. On labels that both
+   frontier models accept, Jev is wrong on 0.7% of its answers at 0.95 or higher, Gemini on 2.0%, and Luna on
+   4.8%. The first 600 items couldn't separate them. A second sample of 1,980 did.
 2. **On reasoning tasks, Luna's confidence stops tracking correctness.** On logic questions that need two or more
    steps, 17 of Luna's 43 answers at 0.95 or higher are wrong. For Jev it's 1 of 172. Gemini is nearly as
    inaccurate as Luna there, but it knows: it gives only 13 answers at that confidence.
@@ -32,11 +35,11 @@ the logic task with reasoning on.
    answer on 95% to 100% of items, including most of the ones they get wrong.
 7. **Jev's errors overlap with the frontier models' errors. Luna's mostly don't.**
 8. **Confident errors cluster on a few question types.** For Luna, provable statements that need two or more
-   steps. For all three models on the faithfulness check, arithmetic over a passage.
+   steps. On the faithfulness check, questions whose answer is a number computed from the document.
 9. **Some benchmark labels are wrong,** and that matters most on the faithfulness task.
 10. **Rescaling Luna's probabilities makes them honest but rarely confident.**
-11. **The reasoning-task differences are statistically significant. The faithfulness-task differences between the
-    three models are not.**
+11. **The differences are statistically significant on all three tasks,** once the faithfulness sample is large
+    enough.
 
 ## What I ran
 
@@ -45,6 +48,7 @@ the logic task with reasoning on.
 | [ProofWriter](https://huggingface.co/datasets/tasksource/proofwriter), open-world, depth-5 theories | 540: 30 per proof depth (0 to 5) and label | Given facts and rules, is a statement True, False, or Unknown? | A theorem prover generated every label. Proof depth says how many chained steps an item needs. |
 | [JudgeBench](https://huggingface.co/datasets/ScalerLab/JudgeBench) | 620 response pairs, each shown in both A/B orders (1,240 items) | Two answers to a hard question, one correct. Pick the correct one. | Correctness comes from the source benchmark's answer key or unit tests. |
 | [HaluBench](https://huggingface.co/datasets/PatronusAI/HaluBench), sample | 600: 50 per source dataset and label | Is this answer faithful to the document? PASS or FAIL. | Noisy. See [the label audit](#some-benchmark-labels-are-wrong). |
+| HaluBench, second sample | 1,980: up to 170 per source dataset and label, none in the first sample | The same task. Only the decision models, Opus 5.5, and Sol 6.1 answered these. | The same. |
 
 | Model | Kind | Setup |
 | --- | --- | --- |
@@ -60,7 +64,7 @@ Each LLM also answered every item five more times with the label only and no con
 five answers is a second confidence signal, one the model doesn't report itself.
 
 The Jev, Luna, Opus 5.5, and Sol 6.1 runs are from November 26, 2026. The Gemini runs, the Luna text-model runs,
-and all the repeats are from November 28, 2026.
+and all the repeats are from November 28, 2026. The second HaluBench sample ran on November 29, 2026.
 
 **Confidence** is the probability the decision model gives the label it chose. An answer is **high confidence**
 when it sits in the top quartile of that model's own confidences on that dataset. I also report the absolute
@@ -106,11 +110,31 @@ cell is accuracy, then wrong answers at 0.95 or higher.
 | 552 that the frontier models don't both reject | 83.2%, 10 of 316 (3.2%) | 81.7%, 24 of 362 (6.6%) | 87.9%, 5 of 250 (2.0%) |
 | 504 where both frontier models agree with the label | 87.3%, 5 of 306 (1.6%) | 84.9%, 12 of 342 (3.5%) | 89.3%, 4 of 245 (1.6%) |
 
-On the labels I trust most, all three rates are under 4%, and the differences between them are not statistically
-significant (see [the significance tests](#which-differences-are-significant)).
+On the labels I trust most, all three rates are under 4%. With 600 items, the differences between them are not
+statistically significant, so I drew a second, larger sample.
 
 Jev's and Luna's top quartile on this task is a confidence of 1.00. On the middle set of items, Luna is wrong on 2
 of its 219 answers there, and Jev on 0 of 197. Gemini's top quartile starts at 0.98, and it is wrong on 3 of 138.
+
+### A larger sample separates them
+
+The second sample has 1,980 new items. I wrote down the tests before any model answered them, in
+`analysis/halubench_extra_plan.md`, because the first sample had already shown me what to look for. Both frontier
+models agree with the label on 1,663 of the new items.
+
+| Second sample | Jev | Gemini | Luna |
+| --- | --- | --- | --- |
+| Accuracy, all 1,980 items | 78.2% | 83.8% | 75.4% |
+| Accuracy, 1,663 trusted items | 88.0% | 89.5% | 84.2% |
+| Wrong at 0.95 or higher, trusted items | 7 of 986 (0.7%) | 17 of 846 (2.0%) | 54 of 1,136 (4.8%) |
+
+All three pairwise differences in confident errors are significant after a Holm correction: Jev against Luna
+(p < 1e-7), Gemini against Luna (p = 0.003), and Jev against Gemini (p = 0.022). So on an ordinary judge task
+Gemini is the most accurate, Jev makes the fewest confident errors, and Luna is last on both. Even Luna's rate is
+under 5%, a quarter of its rate on the reasoning tasks.
+
+Across both samples, the rates on trusted labels are 12 of 1,292 for Jev (0.9%), 21 of 1,091 for Gemini (1.9%),
+and 66 of 1,478 for Luna (4.5%).
 
 ## On reasoning tasks, Luna's confidence stops tracking correctness
 
@@ -393,6 +417,23 @@ On the 504 items where both frontier models agree with the label:
 DROP questions ask for counting, sorting, or arithmetic over a passage. All 5 of Jev's confident errors, 7 of
 Luna's 12, and 3 of Gemini's 4 are DROP items.
 
+The second sample tests that pattern on trusted labels. It repeats for Jev and Luna and not for Gemini.
+
+| Second sample, trusted labels | Jev | Luna | Gemini |
+| --- | --- | --- | --- |
+| DROP | 6 of 104 | 20 of 130 | 4 of 104 |
+| FinanceBench | 0 of 60 | 19 of 119 | 13 of 98 |
+| RAGTruth | 0 of 132 | 8 of 147 | 0 of 39 |
+| CovidQA | 0 of 291 | 4 of 288 | 0 of 250 |
+| PubMedQA | 0 of 168 | 3 of 190 | 0 of 135 |
+| HaluEval | 1 of 231 | 0 of 262 | 0 of 220 |
+
+Six of Jev's seven confident errors are DROP items (p < 1e-5 against the other sources). Luna's rate on DROP is
+15%, against 3% elsewhere (p < 1e-6). Gemini's confident errors sit on FinanceBench instead: 13 of its 17, and
+its DROP rate is not significantly higher than its rate elsewhere (p = 0.15). FinanceBench asks about company
+financial filings, and many of its answers are figures computed from the filing. Luna is weak there too, and Jev
+has no confident error in 60 answers.
+
 On all 600 items, RAGTruth and PubMedQA look just as bad for Jev and Luna: together they hold 27 of Luna's 49
 confident errors and 10 of Jev's 21. On the 504 items, Luna keeps 1 of those and Jev none. I read them as label
 disagreements, not model errors.
@@ -400,10 +441,11 @@ disagreements, not model errors.
 ### What the patterns share
 
 Most of these errors sit where the answer has to be derived or computed instead of read off the text: chained
-rules for Luna, and arithmetic over a passage for all three models. Jev's errors on knowledge questions don't fit
-that description.
+rules for Luna, and numbers worked out from a passage or a filing for all three models. Jev's errors on knowledge
+questions don't fit that description.
 
-The Jev counts here are 1, 6, and 5 items, and the Gemini counts are 1, 0, and 4. Treat them as hints.
+In the first samples the Jev counts are 1, 6, and 5 items, and the Gemini counts are 1, 0, and 4. Treat those as
+hints. The second HaluBench sample is the only place these patterns were tested on new data.
 
 ## Some benchmark labels are wrong
 
@@ -451,39 +493,44 @@ Every model answers the same items, so I used paired tests where they apply: an 
 and Fisher's exact test for counts of confident errors. JudgeBench items come in pairs and ProofWriter questions
 share theories, so the intervals in `analysis/significance.json` resample whole pairs and theories.
 
-| Comparison | ProofWriter | JudgeBench | HaluBench, all labels | HaluBench, trusted labels |
-| --- | --- | --- | --- | --- |
-| Luna against Jev, wrong at 0.95 or higher | p < 1e-9 | p < 1e-6 | p = 0.005 | p = 0.15 |
-| Luna against Gemini, wrong at 0.95 or higher | p < 1e-4 | p < 1e-5 | p < 1e-5 | p = 0.20 |
-| Jev against Gemini, wrong at 0.95 or higher | p = 0.43 | p = 0.18 | p = 0.05 | p = 1.0 |
-| Jev against Gemini, accuracy | p < 0.001 | p = 0.013 | p < 0.001 | |
-| Luna against Gemini, accuracy | p = 0.12 | p < 1e-9 | p < 0.001 | |
+The HaluBench columns are the first sample with all labels, the first sample with trusted labels, and the second
+sample with trusted labels (all labels for the accuracy rows).
+
+| Comparison | ProofWriter | JudgeBench | HaluBench, all | HaluBench, trusted | HaluBench, second sample |
+| --- | --- | --- | --- | --- | --- |
+| Luna against Jev, wrong at 0.95 or higher | p < 1e-9 | p < 1e-6 | p = 0.005 | p = 0.15 | p < 1e-8 |
+| Luna against Gemini, wrong at 0.95 or higher | p < 1e-4 | p < 1e-5 | p < 1e-5 | p = 0.20 | p = 0.0013 |
+| Jev against Gemini, wrong at 0.95 or higher | p = 0.43 | p = 0.18 | p = 0.05 | p = 1.0 | p = 0.022 |
+| Jev against Gemini, accuracy | p < 0.001 | p = 0.013 | p < 0.001 | | p < 1e-10 |
+| Luna against Gemini, accuracy | p = 0.12 | p < 1e-9 | p < 0.001 | | p < 1e-17 |
 
 What holds up:
 
 - **Luna is confidently wrong more often than Jev or Gemini on both reasoning tasks.** These survive a Holm
   correction across all 66 tests in the file.
+- **The order on the faithfulness task.** In the second sample, Jev has fewer confident errors than Gemini, and
+  Gemini fewer than Luna. All three tests survive a Holm correction. Jev against Gemini is the weakest of the
+  three (p = 0.022).
 - **Luna's two-step cliff** (17 of 43 against 0 of 57, p < 1e-6) **and its position effect** (41 of 126 against 12
   of 191, p < 1e-8).
 - **All three position leans.** Luna toward the first response (302 pairs to 2), Gemini toward the first (144 to
   22), and Jev toward the second (20 to 68). Each has p < 1e-6.
 - **Jev's and Gemini's weakness on negated statements** (p < 1e-8 and p < 0.001).
-- **DROP as the source of confident errors on trusted labels** for Jev and Luna (p < 0.001). For Gemini it is
-  p = 0.010 on 4 errors.
+- **DROP as the source of confident errors on trusted labels** for Jev and Luna, in both samples. For Gemini it
+  is p = 0.010 on 4 errors in the first sample and p = 0.15 in the second, so it doesn't hold.
 - **Reasoning** lifts Luna's accuracy on all three tasks (p < 1e-4).
 
 What doesn't:
 
-- **Any difference between the three decision models on trusted HaluBench labels.** Detecting the gap between Jev
-  (5 of 306) and Luna (12 of 342) with 80% power needs about 1,100 confident answers per model, three to four
-  times this sample.
-- **Jev against Luna on all HaluBench labels.** p = 0.005 before correction and 0.14 after.
-- **Jev against Gemini on confident errors,** on any task. I can't tell them apart on this measure.
+- **Any difference between the three decision models on the first 600 HaluBench items.** Detecting the gap
+  between Jev (5 of 306) and Luna (12 of 342) with 80% power needs about 1,100 confident answers per model, three
+  to four times that sample. The second sample supplies them.
+- **Jev against Gemini on confident errors on the two reasoning tasks.** I can't tell them apart there.
 - **Jev's confident errors being knowledge questions only** (p = 0.10), and **Luna's differences by subject**
   (p = 0.29).
 
-So the sample is large enough for the reasoning-task results and too small to rank the three models on an
-ordinary judge task.
+So the first samples were large enough for the reasoning-task results and too small to rank the three models on
+an ordinary judge task. Rates of 1% and 4% need a few thousand items to tell apart.
 
 ## The errors are not prompt or sampling artifacts
 
@@ -537,29 +584,33 @@ contrapositive. Opus 5.5 agrees with Jev.
 6. **Don't count on rescaling** to rescue a probability that doesn't rank answers.
 7. **Audit the labels before you blame the model.** On HaluBench, about half the apparent confident errors
    disappear once you remove labels that two frontier models reject.
+8. **Size the evaluation for the difference you care about.** 600 items couldn't separate confident-error rates
+   of 1% and 4%. About 2,000 could.
 
 ## Limits
 
 - **Three datasets, two of them picked to be hard.** The reasoning result says where decision models break, not
   how they do on average. The one typical judge task has labels noisy enough that its numbers rest on
-  frontier-model agreement, and its sample is too small to rank the three models.
+  frontier-model agreement.
 - **Jev's and Gemini's confident-error counts are small.** 13 and 10 items on JudgeBench. The rates are real but
   the intervals are wide.
 - **The datasets are public** and old enough to be in training data. That can only flatter the models, and I
   can't measure it.
-- **One model version each, on two days.** Jev resolved to `jev-1.14.0`. These models change.
+- **One model version each, on three days.** Jev resolved to `jev-1.14.0`. These models change.
 - **Self-reported confidence** is not a probability from the model's output distribution. Opus 5.5 also refused
-  two JudgeBench items and four HaluBench items, which are excluded from its numbers.
+  two JudgeBench items and 17 HaluBench items across the two samples, which are excluded from its numbers.
 - **Five repeats is a coarse measure.** On a two-label task, agreement takes only three values. The repeats use
   each API's default sampling, which I didn't vary.
 - **One task framing per dataset,** plus the LLM-judge prompt form. I didn't tune prompts or thresholds.
 - **Many tests.** I chose the subgroup comparisons after looking at the data. I report a Holm correction across
-  all of them, and the small ones are exploratory.
+  all of them, and the small ones are exploratory. Only the second HaluBench sample had its tests fixed in
+  advance.
 
 ## What's in this repository
 
 | Path | Contents |
 | --- | --- |
+| `TLDR.md` | The top findings on one page. |
 | `results/` | Every model's raw output for every item: label, probabilities, model ID, token usage, latency. |
 | `analysis/` | Summary JSON files, one CSV of all runs per dataset, and one CSV of confident errors per model and dataset with the other models' answers alongside. |
 | `src/` | The dataset builders, model runners, and analysis scripts. |

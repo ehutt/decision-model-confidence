@@ -30,6 +30,7 @@ PHOENIX_DATASET_NAMES = {
     "judgebench": "decision-confidence/judgebench-both-orders",
     "proofwriter": "decision-confidence/proofwriter-owa-depth5",
     "halubench": "decision-confidence/halubench-sample",
+    "halubench-extra": "decision-confidence/halubench-extra-sample",
 }
 DATASET_DESCRIPTIONS = {
     "judgebench": (
@@ -43,6 +44,10 @@ DATASET_DESCRIPTIONS = {
     "halubench": (
         "HaluBench (PatronusAI) faithfulness benchmark, 50 items per (source dataset x label). "
         "Task: is the answer faithful to the document, PASS or FAIL."
+    ),
+    "halubench-extra": (
+        "HaluBench (PatronusAI) faithfulness benchmark, up to 170 more items per (source dataset x label), "
+        "none of them in the first sample. Task: is the answer faithful to the document, PASS or FAIL."
     ),
 }
 

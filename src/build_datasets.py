@@ -1,4 +1,4 @@
-"""Build the two study datasets as JSONL: one row per classification item."""
+"""Build the study datasets as JSONL: one row per classification item."""
 import json
 import pathlib
 
@@ -39,9 +39,34 @@ HB_CHOICES = {
 }
 
 
-def build_halubench(num_per_cell: int = 50) -> list[dict]:
+HB_NUM_PER_CELL = 50
+HB_EXTRA_NUM_PER_CELL = 170
+
+
+def sample_halubench(frame: pd.DataFrame) -> pd.DataFrame:
+    return frame.groupby(["source_ds", "label"], group_keys=False).sample(n=HB_NUM_PER_CELL, random_state=SEED)
+
+
+def build_halubench() -> list[dict]:
     frame = pd.read_parquet(RAW / "HaluBench__data_test-00000-of-00001.parquet")
-    sampled = frame.groupby(["source_ds", "label"], group_keys=False).sample(n=num_per_cell, random_state=SEED)
+    return halubench_items(sample_halubench(frame))
+
+
+def build_halubench_extra() -> list[dict]:
+    """Samples more HaluBench items, none of them in the first sample, to give the faithfulness task more power.
+
+    Takes up to 170 more items per source dataset and label. RAGTruth has only 110 unused FAIL items.
+    """
+    frame = pd.read_parquet(RAW / "HaluBench__data_test-00000-of-00001.parquet")
+    unused = frame.drop(sample_halubench(frame).index)
+    sampled = pd.concat(
+        cell.sample(n=min(HB_EXTRA_NUM_PER_CELL, len(cell)), random_state=SEED + 1)
+        for _, cell in unused.groupby(["source_ds", "label"])
+    )
+    return halubench_items(sampled)
+
+
+def halubench_items(sampled: pd.DataFrame) -> list[dict]:
     items = []
     for _, row in sampled.sort_values("id").iterrows():
         items.append(
@@ -127,7 +152,12 @@ def build_proofwriter(num_per_cell: int = 30) -> list[dict]:
 
 
 if __name__ == "__main__":
-    builders = {"judgebench": build_judgebench, "proofwriter": build_proofwriter, "halubench": build_halubench}
+    builders = {
+        "judgebench": build_judgebench,
+        "proofwriter": build_proofwriter,
+        "halubench": build_halubench,
+        "halubench-extra": build_halubench_extra,
+    }
     for name, build in builders.items():
         if (OUT / f"{name}.jsonl").exists():
             print(name, "already built, skipping")

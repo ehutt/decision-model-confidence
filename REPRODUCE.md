@@ -15,12 +15,13 @@ uv run python src/download.py && uv run python src/download_sources.py && uv run
 uv run python src/build_datasets.py
 ```
 
-The build is seeded, so it produces the same 2,380 items the results refer to.
+The build is seeded, so it produces the same items the results refer to: the 2,380 in the main study and the
+1,980 extra HaluBench items.
 
 To rebuild every file in `analysis/`, run:
 
 ```bash
-uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py && uv run python src/error_patterns.py && uv run python src/significance.py && uv run python src/llm_repeats.py
+uv run python src/verify_labels.py && uv run python src/analyze.py && uv run python src/followup.py && uv run python src/followup_new_runs.py && uv run python src/error_overlap.py && uv run python src/error_patterns.py && uv run python src/significance.py && uv run python src/llm_repeats.py && uv run python src/halubench_extra.py
 ```
 
 To run the second, independent implementation, run:
@@ -52,7 +53,7 @@ Set the API keys for the models you run:
 A finished run replays from `results/` without calling the model. To call the model again, delete or rename that
 run's file in `results/` first.
 
-To run one model on one dataset (`proofwriter`, `judgebench`, or `halubench`), run:
+To run one model on one dataset (`proofwriter`, `judgebench`, `halubench`, or `halubench-extra`), run:
 
 ```bash
 uv run python src/run_experiment.py proofwriter jev

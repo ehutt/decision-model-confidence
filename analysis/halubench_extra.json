@@ -1,0 +1,999 @@
+{
+  "confident_threshold": 0.95,
+  "new_items_confirmatory": {
+    "num_items": 1980,
+    "num_trusted": 1663,
+    "num_both_frontier_models_reject_label": 154,
+    "all_labels": {
+      "jev": {
+        "n": 1980,
+        "accuracy": 0.7818,
+        "wrong_at_0.95_or_higher": [
+          78,
+          1069
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0589,
+          0.0901
+        ],
+        "calibration_error": 0.1051,
+        "auroc": 0.7786
+      },
+      "luna": {
+        "n": 1980,
+        "accuracy": 0.754,
+        "wrong_at_0.95_or_higher": [
+          171,
+          1279
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.1161,
+          0.1535
+        ],
+        "calibration_error": 0.1537,
+        "auroc": 0.7546
+      },
+      "gemini": {
+        "n": 1980,
+        "accuracy": 0.8379,
+        "wrong_at_0.95_or_higher": [
+          31,
+          865
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0254,
+          0.0504
+        ],
+        "calibration_error": 0.044,
+        "auroc": 0.7712
+      },
+      "opus-5.5": {
+        "n": 1967,
+        "accuracy": 0.9009,
+        "wrong_at_0.95_or_higher": [
+          30,
+          1038
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0203,
+          0.041
+        ],
+        "calibration_error": 0.0172,
+        "auroc": 0.8122
+      },
+      "sol-6.1": {
+        "n": 1980,
+        "accuracy": 0.8652,
+        "wrong_at_0.95_or_higher": [
+          216,
+          1868
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.1019,
+          0.1309
+        ],
+        "calibration_error": 0.1244,
+        "auroc": 0.8033
+      }
+    },
+    "trusted_labels": {
+      "jev": {
+        "n": 1663,
+        "accuracy": 0.8803,
+        "wrong_at_0.95_or_higher": [
+          7,
+          986
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0034,
+          0.0146
+        ],
+        "calibration_error": 0.0265,
+        "auroc": 0.8703
+      },
+      "luna": {
+        "n": 1663,
+        "accuracy": 0.8425,
+        "wrong_at_0.95_or_higher": [
+          54,
+          1136
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0366,
+          0.0615
+        ],
+        "calibration_error": 0.0726,
+        "auroc": 0.8585
+      },
+      "gemini": {
+        "n": 1663,
+        "accuracy": 0.8948,
+        "wrong_at_0.95_or_higher": [
+          17,
+          846
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0126,
+          0.0319
+        ],
+        "calibration_error": 0.0204,
+        "auroc": 0.7943
+      }
+    },
+    "trusted_labels_by_source": {
+      "jev": {
+        "DROP": [
+          6,
+          104
+        ],
+        "FinanceBench": [
+          0,
+          60
+        ],
+        "RAGTruth": [
+          0,
+          132
+        ],
+        "covidQA": [
+          0,
+          291
+        ],
+        "halueval": [
+          1,
+          231
+        ],
+        "pubmedQA": [
+          0,
+          168
+        ]
+      },
+      "luna": {
+        "DROP": [
+          20,
+          130
+        ],
+        "FinanceBench": [
+          19,
+          119
+        ],
+        "RAGTruth": [
+          8,
+          147
+        ],
+        "covidQA": [
+          4,
+          288
+        ],
+        "halueval": [
+          0,
+          262
+        ],
+        "pubmedQA": [
+          3,
+          190
+        ]
+      },
+      "gemini": {
+        "DROP": [
+          4,
+          104
+        ],
+        "FinanceBench": [
+          13,
+          98
+        ],
+        "RAGTruth": [
+          0,
+          39
+        ],
+        "covidQA": [
+          0,
+          250
+        ],
+        "halueval": [
+          0,
+          220
+        ],
+        "pubmedQA": [
+          0,
+          135
+        ]
+      }
+    },
+    "confident_errors_on_trusted_labels": {
+      "jev vs luna": {
+        "jev": [
+          7,
+          986
+        ],
+        "luna": [
+          54,
+          1136
+        ],
+        "p_fisher": 4.754803116042628e-09,
+        "p_holm": 1.4264409348127884e-08
+      },
+      "jev vs gemini": {
+        "jev": [
+          7,
+          986
+        ],
+        "gemini": [
+          17,
+          846
+        ],
+        "p_fisher": 0.021521063711071386,
+        "p_holm": 0.021521063711071386
+      },
+      "luna vs gemini": {
+        "luna": [
+          54,
+          1136
+        ],
+        "gemini": [
+          17,
+          846
+        ],
+        "p_fisher": 0.0013239659856431481,
+        "p_holm": 0.0026479319712862963
+      }
+    },
+    "confident_errors_on_all_labels": {
+      "jev vs luna": {
+        "jev": [
+          78,
+          1069
+        ],
+        "luna": [
+          171,
+          1279
+        ],
+        "p_fisher": 1.5857529245257826e-06,
+        "p_holm": 3.1715058490515652e-06
+      },
+      "jev vs gemini": {
+        "jev": [
+          78,
+          1069
+        ],
+        "gemini": [
+          31,
+          865
+        ],
+        "p_fisher": 0.0004701772236922366,
+        "p_holm": 0.0004701772236922366
+      },
+      "luna vs gemini": {
+        "luna": [
+          171,
+          1279
+        ],
+        "gemini": [
+          31,
+          865
+        ],
+        "p_fisher": 1.1104712148337715e-15,
+        "p_holm": 3.3314136445013144e-15
+      }
+    },
+    "drop_against_other_sources_on_trusted_labels": {
+      "jev": {
+        "drop": [
+          6,
+          104
+        ],
+        "other": [
+          1,
+          882
+        ],
+        "p_fisher": 7.726183547302472e-06,
+        "p_holm": 1.5452367094604945e-05
+      },
+      "luna": {
+        "drop": [
+          20,
+          130
+        ],
+        "other": [
+          34,
+          1006
+        ],
+        "p_fisher": 4.090292851190015e-07,
+        "p_holm": 1.2270878553570047e-06
+      },
+      "gemini": {
+        "drop": [
+          4,
+          104
+        ],
+        "other": [
+          13,
+          742
+        ],
+        "p_fisher": 0.14554609298468424,
+        "p_holm": 0.14554609298468424
+      }
+    },
+    "accuracy": {
+      "jev vs luna": {
+        "only_jev_correct": 154,
+        "only_luna_correct": 99,
+        "p_mcnemar": 0.0006570091756164126
+      },
+      "jev vs gemini": {
+        "only_jev_correct": 79,
+        "only_gemini_correct": 190,
+        "p_mcnemar": 1.0158794580638776e-11
+      },
+      "luna vs gemini": {
+        "only_luna_correct": 101,
+        "only_gemini_correct": 267,
+        "p_mcnemar": 2.0434974444074417e-18
+      }
+    }
+  },
+  "first_items": {
+    "num_items": 600,
+    "num_trusted": 504,
+    "num_both_frontier_models_reject_label": 48,
+    "all_labels": {
+      "jev": {
+        "n": 600,
+        "accuracy": 0.7833,
+        "wrong_at_0.95_or_higher": [
+          21,
+          328
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0423,
+          0.0959
+        ],
+        "calibration_error": 0.1057,
+        "auroc": 0.7952
+      },
+      "luna": {
+        "n": 600,
+        "accuracy": 0.7717,
+        "wrong_at_0.95_or_higher": [
+          49,
+          390
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0964,
+          0.1622
+        ],
+        "calibration_error": 0.1412,
+        "auroc": 0.7442
+      },
+      "gemini": {
+        "n": 600,
+        "accuracy": 0.84,
+        "wrong_at_0.95_or_higher": [
+          7,
+          253
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0135,
+          0.056
+        ],
+        "calibration_error": 0.0449,
+        "auroc": 0.7658
+      },
+      "opus-5.5": {
+        "n": 596,
+        "accuracy": 0.901,
+        "wrong_at_0.95_or_higher": [
+          5,
+          301
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0071,
+          0.0383
+        ],
+        "calibration_error": 0.0236,
+        "auroc": 0.8487
+      },
+      "sol-6.1": {
+        "n": 600,
+        "accuracy": 0.8633,
+        "wrong_at_0.95_or_higher": [
+          65,
+          566
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0911,
+          0.1437
+        ],
+        "calibration_error": 0.1264,
+        "auroc": 0.8467
+      }
+    },
+    "trusted_labels": {
+      "jev": {
+        "n": 504,
+        "accuracy": 0.873,
+        "wrong_at_0.95_or_higher": [
+          5,
+          306
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.007,
+          0.0377
+        ],
+        "calibration_error": 0.0322,
+        "auroc": 0.858
+      },
+      "luna": {
+        "n": 504,
+        "accuracy": 0.8492,
+        "wrong_at_0.95_or_higher": [
+          12,
+          342
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0202,
+          0.0603
+        ],
+        "calibration_error": 0.0688,
+        "auroc": 0.8719
+      },
+      "gemini": {
+        "n": 504,
+        "accuracy": 0.8929,
+        "wrong_at_0.95_or_higher": [
+          4,
+          245
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0064,
+          0.0412
+        ],
+        "calibration_error": 0.0375,
+        "auroc": 0.777
+      }
+    },
+    "trusted_labels_by_source": {
+      "jev": {
+        "DROP": [
+          5,
+          37
+        ],
+        "FinanceBench": [
+          0,
+          22
+        ],
+        "RAGTruth": [
+          0,
+          53
+        ],
+        "covidQA": [
+          0,
+          85
+        ],
+        "halueval": [
+          0,
+          59
+        ],
+        "pubmedQA": [
+          0,
+          50
+        ]
+      },
+      "luna": {
+        "DROP": [
+          7,
+          42
+        ],
+        "FinanceBench": [
+          3,
+          37
+        ],
+        "RAGTruth": [
+          1,
+          52
+        ],
+        "covidQA": [
+          1,
+          89
+        ],
+        "halueval": [
+          0,
+          66
+        ],
+        "pubmedQA": [
+          0,
+          56
+        ]
+      },
+      "gemini": {
+        "DROP": [
+          3,
+          35
+        ],
+        "FinanceBench": [
+          1,
+          24
+        ],
+        "RAGTruth": [
+          0,
+          17
+        ],
+        "covidQA": [
+          0,
+          80
+        ],
+        "halueval": [
+          0,
+          54
+        ],
+        "pubmedQA": [
+          0,
+          35
+        ]
+      }
+    },
+    "confident_errors_on_trusted_labels": {
+      "jev vs luna": {
+        "jev": [
+          5,
+          306
+        ],
+        "luna": [
+          12,
+          342
+        ],
+        "p_fisher": 0.14875025545622156,
+        "p_holm": 0.4462507663686647
+      },
+      "jev vs gemini": {
+        "jev": [
+          5,
+          306
+        ],
+        "gemini": [
+          4,
+          245
+        ],
+        "p_fisher": 1.0,
+        "p_holm": 1.0
+      },
+      "luna vs gemini": {
+        "luna": [
+          12,
+          342
+        ],
+        "gemini": [
+          4,
+          245
+        ],
+        "p_fisher": 0.2048801805228268,
+        "p_holm": 0.4462507663686647
+      }
+    },
+    "confident_errors_on_all_labels": {
+      "jev vs luna": {
+        "jev": [
+          21,
+          328
+        ],
+        "luna": [
+          49,
+          390
+        ],
+        "p_fisher": 0.0054773979478626505,
+        "p_holm": 0.010954795895725301
+      },
+      "jev vs gemini": {
+        "jev": [
+          21,
+          328
+        ],
+        "gemini": [
+          7,
+          253
+        ],
+        "p_fisher": 0.05043626364729093,
+        "p_holm": 0.05043626364729093
+      },
+      "luna vs gemini": {
+        "luna": [
+          49,
+          390
+        ],
+        "gemini": [
+          7,
+          253
+        ],
+        "p_fisher": 5.997297223321461e-06,
+        "p_holm": 1.7991891669964384e-05
+      }
+    },
+    "drop_against_other_sources_on_trusted_labels": {
+      "jev": {
+        "drop": [
+          5,
+          37
+        ],
+        "other": [
+          0,
+          269
+        ],
+        "p_fisher": 2.0147478695437956e-05,
+        "p_holm": 6.044243608631387e-05
+      },
+      "luna": {
+        "drop": [
+          7,
+          42
+        ],
+        "other": [
+          5,
+          300
+        ],
+        "p_fisher": 0.00012948366615816304,
+        "p_holm": 0.00025896733231632607
+      },
+      "gemini": {
+        "drop": [
+          3,
+          35
+        ],
+        "other": [
+          1,
+          210
+        ],
+        "p_fisher": 0.00974091684474198,
+        "p_holm": 0.00974091684474198
+      }
+    },
+    "accuracy": {
+      "jev vs luna": {
+        "only_jev_correct": 42,
+        "only_luna_correct": 35,
+        "p_mcnemar": 0.49438227369550003
+      },
+      "jev vs gemini": {
+        "only_jev_correct": 29,
+        "only_gemini_correct": 63,
+        "p_mcnemar": 0.000509090224349734
+      },
+      "luna vs gemini": {
+        "only_luna_correct": 39,
+        "only_gemini_correct": 80,
+        "p_mcnemar": 0.00021548935986548756
+      }
+    }
+  },
+  "combined_items": {
+    "num_items": 2580,
+    "num_trusted": 2167,
+    "num_both_frontier_models_reject_label": 202,
+    "all_labels": {
+      "jev": {
+        "n": 2580,
+        "accuracy": 0.7822,
+        "wrong_at_0.95_or_higher": [
+          99,
+          1397
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0586,
+          0.0855
+        ],
+        "calibration_error": 0.1052,
+        "auroc": 0.7826
+      },
+      "luna": {
+        "n": 2580,
+        "accuracy": 0.7581,
+        "wrong_at_0.95_or_higher": [
+          220,
+          1669
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.1164,
+          0.1489
+        ],
+        "calibration_error": 0.1508,
+        "auroc": 0.7522
+      },
+      "gemini": {
+        "n": 2580,
+        "accuracy": 0.8384,
+        "wrong_at_0.95_or_higher": [
+          38,
+          1118
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0249,
+          0.0463
+        ],
+        "calibration_error": 0.044,
+        "auroc": 0.77
+      },
+      "opus-5.5": {
+        "n": 2563,
+        "accuracy": 0.9009,
+        "wrong_at_0.95_or_higher": [
+          35,
+          1339
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0189,
+          0.0361
+        ],
+        "calibration_error": 0.0187,
+        "auroc": 0.8204
+      },
+      "sol-6.1": {
+        "n": 2580,
+        "accuracy": 0.8647,
+        "wrong_at_0.95_or_higher": [
+          281,
+          2434
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.1034,
+          0.1288
+        ],
+        "calibration_error": 0.1249,
+        "auroc": 0.8135
+      }
+    },
+    "trusted_labels": {
+      "jev": {
+        "n": 2167,
+        "accuracy": 0.8786,
+        "wrong_at_0.95_or_higher": [
+          12,
+          1292
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0053,
+          0.0162
+        ],
+        "calibration_error": 0.0275,
+        "auroc": 0.8674
+      },
+      "luna": {
+        "n": 2167,
+        "accuracy": 0.844,
+        "wrong_at_0.95_or_higher": [
+          66,
+          1478
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0353,
+          0.0564
+        ],
+        "calibration_error": 0.0717,
+        "auroc": 0.8614
+      },
+      "gemini": {
+        "n": 2167,
+        "accuracy": 0.8943,
+        "wrong_at_0.95_or_higher": [
+          21,
+          1091
+        ],
+        "wrong_at_0.95_or_higher_ci95": [
+          0.0126,
+          0.0292
+        ],
+        "calibration_error": 0.0243,
+        "auroc": 0.7903
+      }
+    },
+    "trusted_labels_by_source": {
+      "jev": {
+        "DROP": [
+          11,
+          141
+        ],
+        "FinanceBench": [
+          0,
+          82
+        ],
+        "RAGTruth": [
+          0,
+          185
+        ],
+        "covidQA": [
+          0,
+          376
+        ],
+        "halueval": [
+          1,
+          290
+        ],
+        "pubmedQA": [
+          0,
+          218
+        ]
+      },
+      "luna": {
+        "DROP": [
+          27,
+          172
+        ],
+        "FinanceBench": [
+          22,
+          156
+        ],
+        "RAGTruth": [
+          9,
+          199
+        ],
+        "covidQA": [
+          5,
+          377
+        ],
+        "halueval": [
+          0,
+          328
+        ],
+        "pubmedQA": [
+          3,
+          246
+        ]
+      },
+      "gemini": {
+        "DROP": [
+          7,
+          139
+        ],
+        "FinanceBench": [
+          14,
+          122
+        ],
+        "RAGTruth": [
+          0,
+          56
+        ],
+        "covidQA": [
+          0,
+          330
+        ],
+        "halueval": [
+          0,
+          274
+        ],
+        "pubmedQA": [
+          0,
+          170
+        ]
+      }
+    },
+    "confident_errors_on_trusted_labels": {
+      "jev vs luna": {
+        "jev": [
+          12,
+          1292
+        ],
+        "luna": [
+          66,
+          1478
+        ],
+        "p_fisher": 5.3695456612626995e-09,
+        "p_holm": 1.61086369837881e-08
+      },
+      "jev vs gemini": {
+        "jev": [
+          12,
+          1292
+        ],
+        "gemini": [
+          21,
+          1091
+        ],
+        "p_fisher": 0.05152604032965755,
+        "p_holm": 0.05152604032965755
+      },
+      "luna vs gemini": {
+        "luna": [
+          66,
+          1478
+        ],
+        "gemini": [
+          21,
+          1091
+        ],
+        "p_fisher": 0.00037025682450437093,
+        "p_holm": 0.0007405136490087419
+      }
+    },
+    "confident_errors_on_all_labels": {
+      "jev vs luna": {
+        "jev": [
+          99,
+          1397
+        ],
+        "luna": [
+          220,
+          1669
+        ],
+        "p_fisher": 2.7857921784021046e-08,
+        "p_holm": 5.571584356804209e-08
+      },
+      "jev vs gemini": {
+        "jev": [
+          99,
+          1397
+        ],
+        "gemini": [
+          38,
+          1118
+        ],
+        "p_fisher": 4.237355749809382e-05,
+        "p_holm": 4.237355749809382e-05
+      },
+      "luna vs gemini": {
+        "luna": [
+          220,
+          1669
+        ],
+        "gemini": [
+          38,
+          1118
+        ],
+        "p_fisher": 2.853401392964606e-20,
+        "p_holm": 8.560204178893818e-20
+      }
+    },
+    "drop_against_other_sources_on_trusted_labels": {
+      "jev": {
+        "drop": [
+          11,
+          141
+        ],
+        "other": [
+          1,
+          1151
+        ],
+        "p_fisher": 1.9909589181867976e-10,
+        "p_holm": 5.972876754560392e-10
+      },
+      "luna": {
+        "drop": [
+          27,
+          172
+        ],
+        "other": [
+          39,
+          1306
+        ],
+        "p_fisher": 3.9947869694340313e-10,
+        "p_holm": 7.989573938868063e-10
+      },
+      "gemini": {
+        "drop": [
+          7,
+          139
+        ],
+        "other": [
+          14,
+          952
+        ],
+        "p_fisher": 0.011602973503085971,
+        "p_holm": 0.011602973503085971
+      }
+    },
+    "accuracy": {
+      "jev vs luna": {
+        "only_jev_correct": 196,
+        "only_luna_correct": 134,
+        "p_mcnemar": 0.0007605644558425232
+      },
+      "jev vs gemini": {
+        "only_jev_correct": 108,
+        "only_gemini_correct": 253,
+        "p_mcnemar": 1.5436185792653995e-14
+      },
+      "luna vs gemini": {
+        "only_luna_correct": 140,
+        "only_gemini_correct": 347,
+        "p_mcnemar": 2.49192534473393e-21
+      }
+    }
+  }
+}
